@@ -12,6 +12,8 @@
 - [主实验](memory-experiment/evidence/verification-run01)与[27 组反馈对照](memory-experiment/evidence/ablation-run01)。
 - [个人代码导航与新条件](memory-experiment/个人演示与代码导航.md)。
 
+报告引用的证据固定版本：[3060f49](https://github.com/audreyyan1015/pi-verification-feedback/tree/3060f4960cb0b4effeb6b3a0712178abd35ec3b6)。课程系统上传用 Markdown 与公开报告正文一致，另保留课程所需身份信息。
+
 ## 无 API 的快速核验
 
 需要 Python 3.10+；在仓库根目录执行：

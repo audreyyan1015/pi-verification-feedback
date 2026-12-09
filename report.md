@@ -3,6 +3,12 @@
 基于 Pi 的代码分析与对照实验
 
 
+## 代码与实验材料
+
+公开仓库：[pi-verification-feedback](https://github.com/audreyyan1015/pi-verification-feedback)。本文代码与证据固定于提交 [3060f49](https://github.com/audreyyan1015/pi-verification-feedback/tree/3060f4960cb0b4effeb6b3a0712178abd35ec3b6)，重跑说明见 [实验 README](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/README.md)。
+
+公开副本仅规范化日志中的机器路径；程序、模型输入与回复、断言和分数保留不变，变更记录见 [公开材料清单](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/PUBLICATION_MANIFEST.json)。
+
 ## 摘要
 
 编程智能体生成的程序即使能够成功保存和运行，也可能违反任务要求。当系统在提交代码后直接结束时，后续测试发现的错误无法参与本轮修正。本文以开源智能体框架 Pi 为对象，研究执行验证反馈接入提交阶段后的修复效果。首先，沿官方测试追踪参数校验、工具执行、结果写入和循环终止路径，定位一例订单清洗程序的顺序错误；随后，在提交工具中加入可执行检查，将失败输入、实际输出和预期输出送入后续模型请求，并设置一次修正机会。正常、故障、修复三组实验分别通过 18、15、18 项任务检查。在三个固定故障上进一步开展三种处理方式、各三次重复的 27 次流程运行，直接结束、笼统失败通知和具体反例条件下，通过全部检查的次数分别为 0/9、6/9 和 9/9。差异集中在顺序故障：笼统反馈后的三份代码均保留原有执行逻辑，具体反例后的三份代码均修改顺序规则并通过检查。结果表明，在本案例相同修正预算下，具体输出差异改善了顺序故障的修复结果。本文同时结合其他智能体系统的反馈接入方式，分析验证内容与循环控制之间的关系。
@@ -17,7 +23,6 @@
 
 本文选择订单 CSV 清洗任务，从一次真实生成的顺序错误出发，研究两个问题：第一，将测试与反馈接入提交工具，能否使原先结束的错误提交进入修正流程；第二，在初始代码和修正次数相同的条件下，提供具体反例相较于仅通知失败，会产生怎样的代码变化与检查结果。围绕这两个问题，本文完成 Pi 执行路径分析、提交验证工具实现，以及正常、故障、修复和反馈条件对照实验，形成从输入、工具结果到最终程序的可复核记录。
 
-<!-- PAGE -->
 
 ## 2 任务定义与故障分析
 
@@ -38,7 +43,7 @@
 
 ### 2.2 真实故障及首个状态偏差
 
-一次真实模型调用生成的程序使用字典 `order_map` 保存内容，使用列表 `order_pos` 保存输出顺序。其关键代码如下：
+一次真实模型调用生成的[故障程序](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-run01/fault/solution.py)使用字典 `order_map` 保存内容，使用列表 `order_pos` 保存输出顺序。其关键代码如下：
 
 ```python
 if order_id not in order_map:
@@ -65,7 +70,6 @@ order_map[order_id] = filtered_row
 
 因此，顺序规则导致错误输出，检查前结束则使错误无法反馈给模型。本文在完整源码产生后、循环结束前执行检查，让错误进入后续修正流程。
 
-<!-- PAGE -->
 
 ## 3 Pi 执行机制分析
 
@@ -90,18 +94,17 @@ order_map[order_id] = filtered_row
 
 Pi 将结果封装为 `toolResult` 并加入消息历史。如果循环继续，下一次模型请求就会包含原始要求、上次提交的源码和工具反馈。调用编号使反馈与相应代码保持对应，消息历史则把执行结果带回生成过程。图 1 展示本文改造后复用的循环。
 
-![提交验证与修正的执行过程](assets/verification-path.png)
+![提交验证与修正的执行过程](https://raw.githubusercontent.com/audreyyan1015/pi-verification-feedback/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/assets/verification-path.png)
 
 图 1 提交验证与修正的执行过程
 
 
-<!-- PAGE -->
 
 ## 4 基于执行验证的反馈方法
 
 ### 4.1 提交阶段验证
 
-本文通过 Pi 的工具接口实现 `verification-gate.ts`，保留提交工具名称及 code 参数，并在源码保存后增加 Python 执行检查。工具启动独立 Python 进程，加载保存的模块，调用 `clean_csv`，再将实际输出与预期输出均解析为 CSV 表格并逐行比较。这样可以判断记录内容与顺序，同时避免仅因文本换行符不同而判错。
+本文通过 Pi 的工具接口实现 [verification-gate.ts](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/verification-gate.ts)，保留提交工具名称及 code 参数，并在源码保存后增加 Python 执行检查。工具启动独立 Python 进程，加载保存的模块，调用 `clean_csv`，再将实际输出与预期输出均解析为 CSV 表格并逐行比较。这样可以判断记录内容与顺序，同时避免仅因文本换行符不同而判错。
 
 顺序故障使用第 2 节的四条记录作为公开检查。这里的公开检查指其失败输入与输出可以提供给模型。对故障程序，实际结果为 A/new/3、B/b/2、C/c/4，预期结果为 B/b/2、A/new/3、C/c/4。两份结果保留了相同的新内容，差异位于排列顺序，因此反馈能够直接呈现被违反的任务要求。
 
@@ -124,11 +127,10 @@ Pi 将结果封装为 `toolResult` 并加入消息历史。如果循环继续，
 
 ### 4.3 过程验证与最终评价
 
-工具中的公开检查决定当前流程是否继续，最终评价由独立运行的 `score.py` 完成。评分器执行 18 项检查，覆盖顺序、订单编号、金额和 CSV 格式；其中一项对应公开样例，另外 17 项不放入修复反馈。单次检查项通过数记为程序评分，以最终程序通过全部 18 项检查作为本实验的成功判据。
+工具中的公开检查决定当前流程是否继续，最终评价由独立运行的 [score.py](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/score.py) 完成。评分器执行 18 项检查，覆盖顺序、订单编号、金额和 CSV 格式；其中一项对应公开样例，另外 17 项不放入修复反馈。单次检查项通过数记为程序评分，以最终程序通过全部 18 项检查作为本实验的成功判据。
 
 这两个判定承担不同作用。例如，顺序样例 A、B、A、C 不含前导零；一个把数字编号错误转成整数的程序也可能通过该样例。因此，公开检查通过只表示程序在该公开样例上的输出符合预期，仍需完整评分检查其他要求。实现为每份代码分别保存源码、验证结果和终止决定，使检查发现、反馈传递和代码变化能够逐一对应。
 
-<!-- PAGE -->
 
 ## 5 实验设计
 
@@ -166,7 +168,6 @@ Pi 将结果封装为 `toolResult` 并加入消息历史。如果循环继续，
 
 一处错误可影响多项检查，因此三类故障分别造成 3、3、2 项失败。两类受控故障均仅修改所述语句，其余处理沿用正常种子程序；对故障来源及初始评分的检查在修复实验之前完成。
 
-<!-- PAGE -->
 
 ### 5.4 反馈条件与控制变量
 
@@ -194,9 +195,8 @@ Pi 将结果封装为 `toolResult` 并加入消息历史。如果循环继续，
 
 代码变化分析比较修正前后的语句，并使用 Python 抽象语法树区分执行结构变化与注释、空白变化。抽象语法树保留程序语法结构而忽略普通注释和排版，因此可用于判断第二份代码是否只做了表面改写。对已改变的顺序处理，再通过具体输入推导其输出，并与实际检查结果核对。
 
-各阶段证据依次回答四个问题：首次输入与代码是否一致，检查发现了什么差异，哪些反馈进入了后续请求，以及最终代码通过了哪些检查。主实验协议、请求与评分存于 `evidence/verification-run01`；27 次运行及逐次汇总存于 `evidence/ablation-run01`。复现入口见附录 A。
+各阶段证据依次回答四个问题：首次输入与代码是否一致，检查发现了什么差异，哪些反馈进入了后续请求，以及最终代码通过了哪些检查。主实验协议、请求与评分存于 [evidence/verification-run01](https://github.com/audreyyan1015/pi-verification-feedback/tree/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-run01)；27 次运行及逐次汇总存于 [evidence/ablation-run01](https://github.com/audreyyan1015/pi-verification-feedback/tree/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/ablation-run01)。复现入口见附录 A。
 
-<!-- PAGE -->
 
 ## 6 实验结果与分析
 
@@ -212,11 +212,11 @@ Pi 将结果封装为 `toolResult` 并加入消息历史。如果循环继续，
 | 本阶段新增模型调用 | 0 | 0 | 1 |
 | 最终检查项通过数 | 18/18 | 15/18 | 18/18 |
 
-故障组与修复组的第一处流程差异发生在首次保存源码之后：前者终止，后者运行检查并发送反馈。修复模型随后改为记录每个订单最后出现的索引，再按索引排序。对 A、B、A、C，从 0 开始的最后索引为 A=2、B=1、C=3；按索引排序便得到 B、A、C，同时从各订单最后一行读取内容。原有三项失败因此消失，其余 15 项也保持通过。
+故障组与修复组的第一处流程差异发生在首次保存源码之后：前者终止，后者运行检查并发送反馈。修复模型随后改为记录每个订单最后出现的索引，再按索引排序。对 A、B、A、C，从 0 开始的最后索引为 A=2、B=1、C=3；按索引排序便得到 B、A、C，同时从各订单最后一行读取内容。原有三项失败因此消失，其余 15 项也保持通过。对应[修正代码](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-run01/fixed/submission-02/code.py)与[修改差异](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-run01/model-generated-repair.diff)可逐项复查。
 
 ### 6.2 不同反馈条件的结果
 
-表 9 中的分子表示最终通过全部 18 项检查的运行次数。27 次流程均已完成；直接结束组没有新模型请求，两个反馈组各产生 9 次真实请求，每次均提交一份修正代码。
+表 9 中的分子表示最终通过全部 18 项检查的运行次数。27 次流程均已完成；直接结束组没有新模型请求，两个反馈组各产生 9 次真实请求，每次均提交一份修正代码；[逐次结果](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/%E8%A1%A5%E5%85%85%E5%AE%9E%E9%AA%8C%E9%80%90%E6%AC%A1%E7%BB%93%E6%9E%9C.csv)与[汇总记录](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/ablation-run01/summary.json)一并公开。
 
 表 9 三类故障在不同反馈条件下的修复结果
 
@@ -237,7 +237,6 @@ Pi 将结果封装为 `toolResult` 并加入消息历史。如果循环继续，
 
 另外两类故障在笼统通知下也得到修复：前导零故障恢复了文本编号的保留，零金额故障恢复了仅将空白金额转换为 NA 的判断。这表明本案例中反馈信息的额外作用随故障类型不同而变化，结果差异并非由修改次数不同造成。
 
-<!-- PAGE -->
 
 ## 7 架构比较与讨论
 
@@ -266,7 +265,6 @@ Pi 将结果封装为 `toolResult` 并加入消息历史。如果循环继续，
 
 本文以 Pi 为对象，沿官方测试追踪工具执行与结果回传路径，并针对真实订单排序故障实现提交阶段验证。正常、故障、修复三组实验分别通过 18、15、18 项检查，表明错误提交在获得执行反馈和继续修改机会后完成了修复。27 次补充运行中，笼统通知与具体反例分别有 6/9、9/9 次通过全部检查；额外改善集中在顺序故障，并对应可观察的顺序规则修改。该案例说明，执行反馈的内容和循环的继续条件共同影响修复过程，而具体反例的作用需要结合故障类型与实际代码变化分析。
 
-<!-- PAGE -->
 
 ## 参考文献
 
@@ -308,11 +306,10 @@ https://github.com/PM-Shawn/claude-code-source/blob/ae56bff1abdb503b2673122e2306
 
 https://code.claude.com/docs/en/hooks
 
-<!-- PAGE -->
 
 ## 附录 A 复现入口与证据索引
 
-进入 memory-experiment 后运行以下命令。首条仅核验已存代码，无需模型密钥；完整 Pi 实验的依赖和配置见 README。Windows 可将 python3 换成 python。
+进入 memory-experiment 后运行以下命令。首条仅核验已存代码，无需模型密钥；完整 Pi 实验的依赖和配置见[实验 README](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/README.md)。Windows 可将 python3 换成 python。
 
 ```bash
 python3 self_check.py
@@ -322,26 +319,27 @@ python3 run.py --verify model-config.json --output evidence/verification-new
 python3 run.py --ablate model-config.json --output evidence/ablation-new
 ```
 
-后两条通过环境变量 PI_EXPERIMENT_API_KEY 读取密钥，使用新输出目录。辅助核验见 evidence/review-20261209.json；记录本次实际环境，未重跑 TypeScript。
+后两条通过环境变量 PI_EXPERIMENT_API_KEY 读取密钥，使用新输出目录。辅助核验见[review-20261209.json](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/review-20261209.json)；记录本次实际环境，未重跑 TypeScript。
 
-表 A1 实验记录索引
+表 A1 实验记录索引（均指向固定提交）
 
-| 证据内容 | 文件入口（相对 memory-experiment） |
+| 证据内容 | 文件入口 |
 |---|---|
-| 主实验与修复 | evidence/verification-run01：protocol.json、各组 events.json / score.json、fixed/submission-01 / 02 |
-| 反馈对照与回归 | evidence/ablation-run01；verification-gate.test.ts；evidence/verification-upstream-tests.json |
-| 新条件与个人记录 | self_check.py；evidence/review-20261209.json；个人演示与代码导航.md |
+| 复现环境与核验 | [README](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/README.md)；[离线核验脚本](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/self_check.py)；[辅助核验结果](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/review-20261209.json) |
+| 主实验与故障定位 | [固定输入协议](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-run01/protocol.json)；[三组记录](https://github.com/audreyyan1015/pi-verification-feedback/tree/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-run01)；[首次失败](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-run01/fixed/submission-01/verifier.json)；[反馈后的请求](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-run01/fixed/02-live-request.json) |
+| 改造与回归 | [最小补丁](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/patches/verification-gate.patch)；[验证工具](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/verification-gate.ts)；[回归测试](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/verification-gate.test.ts)；[官方测试记录](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/verification-upstream-tests.json) |
+| 反馈对照与个人记录 | [27 组对照](https://github.com/audreyyan1015/pi-verification-feedback/tree/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/ablation-run01)；[实验方案](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/%E8%A1%A5%E5%85%85%E5%AE%9E%E9%AA%8C%E6%96%B9%E6%A1%88.md)；[个人代码导航](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/%E4%B8%AA%E4%BA%BA%E6%BC%94%E7%A4%BA%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%AF%BC%E8%88%AA.md) |
 
 ## 附录 B 个人分工、关键取舍与自评
 
 本项目由本人完成代码导航与新条件验证；模型辅助核对要求、定位证据和起草说明，实验模型生成摘要、初稿与修正代码。以下取舍均依据已保存材料。
 
-①修正问题判断：原先预计压缩会丢失约束，但原版压缩组三次均为 18/18，摘要也保留关键要求。因此舍弃“本例已复现压缩遗忘”的判断，转向可复现的顺序错误与验证反馈。证据：实验记录.md 第 1、4、7 节。
+①修正问题判断：原先预计压缩会丢失约束，但原版压缩组三次均为 18/18，摘要也保留关键要求。因此舍弃“本例已复现压缩遗忘”的判断，转向可复现的顺序错误与验证反馈。证据：[实验记录第 1、4、7 节](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%95.md)。
 
-②限定改动边界：在已有提交工具接口中接入检查，保留 Pi 核心循环。以首次失败继续、通过结束及预算耗尽停止的测试核对行为；保存成功与任务完成分别记录。证据：verification-gate.ts 及同名测试。
+②限定改动边界：在已有提交工具接口中接入检查，保留 Pi 核心循环。以首次失败继续、通过结束及预算耗尽停止的测试核对行为；保存成功与任务完成分别记录。证据：[验证工具](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/verification-gate.ts)及[同名测试](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/verification-gate.test.ts)。
 
-③控制比较条件：固定初稿、公开检查和一次修正机会，仅改变反馈内容，并从请求中去掉额外 details 字段。结论限定于同一任务的三个固定故障，27 次运行不视为 27 个独立任务。证据：补充实验方案.md、evidence/ablation-run01/audit.json。
+③控制比较条件：固定初稿、公开检查和一次修正机会，仅改变反馈内容，并从请求中去掉额外 details 字段。结论限定于同一任务的三个固定故障，27 次运行不视为 27 个独立任务。证据：[补充实验方案](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/%E8%A1%A5%E5%85%85%E5%AE%9E%E9%AA%8C%E6%96%B9%E6%A1%88.md)、[条件一致性核验](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/evidence/ablation-run01/audit.json)。
 
-新测试输入依次包含订单 A、B、C，以及一条更新后的订单 B。重复订单应保留最后一条记录，并按最后出现的位置排序，因此正确顺序为 A、C、B。实际核验中，故障程序仍输出 A、B、C，修复程序输出 A、C、B；两者均将 B 的客户更新为“new”、金额更新为 4，差异在于输出位置。源码定位与命令见个人演示附件。
+新测试输入依次包含订单 A、B、C，以及一条更新后的订单 B。重复订单应保留最后一条记录，并按最后出现的位置排序，因此正确顺序为 A、C、B。实际核验中，故障程序仍输出 A、B、C，修复程序输出 A、C、B；两者均将 B 的客户更新为“new”、金额更新为 4，差异在于输出位置。源码定位与命令见[个人演示附件](https://github.com/audreyyan1015/pi-verification-feedback/blob/3060f4960cb0b4effeb6b3a0712178abd35ec3b6/memory-experiment/%E4%B8%AA%E4%BA%BA%E6%BC%94%E7%A4%BA%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%AF%BC%E8%88%AA.md)。
 
 本人已完成代码导航与新条件验证。自评 20/20，确认日期为 2026 年 12 月 9 日。依据：完成代码定位、预测与运行核对，并解释顺序偏差和反馈修复机制。

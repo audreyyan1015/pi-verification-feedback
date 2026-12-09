@@ -578,5 +578,7 @@
     "Named course-submission Markdown",
     "DOCX and PDF containing course identity",
     "Original submission ZIP"
-  ]
+  ],
+  "report_evidence_revision": "3060f4960cb0b4effeb6b3a0712178abd35ec3b6",
+  "public_report": "report.md"
 }
