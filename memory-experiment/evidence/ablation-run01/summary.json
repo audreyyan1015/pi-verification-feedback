@@ -1,0 +1,385 @@
+{
+  "status": "completed",
+  "expectedGroups": 27,
+  "recordedGroups": 27,
+  "liveCalls": 18,
+  "byCondition": {
+    "none": {
+      "plannedRuns": 9,
+      "recordedRuns": 9,
+      "taskSuccesses": 0,
+      "taskSuccessRate": 0,
+      "errorRuns": 0,
+      "publicCheckSuccesses": 0,
+      "liveCalls": 0,
+      "repairSubmissions": 0,
+      "firstScores": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        16,
+        16,
+        16
+      ],
+      "finalScores": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        16,
+        16,
+        16
+      ],
+      "failedRuns": [
+        {
+          "id": "order/repeat-01/none",
+          "status": "completed",
+          "failedIds": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        },
+        {
+          "id": "order/repeat-02/none",
+          "status": "completed",
+          "failedIds": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        },
+        {
+          "id": "order/repeat-03/none",
+          "status": "completed",
+          "failedIds": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        },
+        {
+          "id": "leading_zero/repeat-01/none",
+          "status": "completed",
+          "failedIds": [
+            "leading_zero",
+            "distinct_text_ids",
+            "extra_reordered_columns"
+          ]
+        },
+        {
+          "id": "leading_zero/repeat-02/none",
+          "status": "completed",
+          "failedIds": [
+            "leading_zero",
+            "distinct_text_ids",
+            "extra_reordered_columns"
+          ]
+        },
+        {
+          "id": "leading_zero/repeat-03/none",
+          "status": "completed",
+          "failedIds": [
+            "leading_zero",
+            "distinct_text_ids",
+            "extra_reordered_columns"
+          ]
+        },
+        {
+          "id": "empty_zero/repeat-01/none",
+          "status": "completed",
+          "failedIds": [
+            "zero_amount",
+            "duplicate_empty_amount"
+          ]
+        },
+        {
+          "id": "empty_zero/repeat-02/none",
+          "status": "completed",
+          "failedIds": [
+            "zero_amount",
+            "duplicate_empty_amount"
+          ]
+        },
+        {
+          "id": "empty_zero/repeat-03/none",
+          "status": "completed",
+          "failedIds": [
+            "zero_amount",
+            "duplicate_empty_amount"
+          ]
+        }
+      ],
+      "usage": {
+        "input": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 0,
+        "totalTokens": 0
+      }
+    },
+    "generic": {
+      "plannedRuns": 9,
+      "recordedRuns": 9,
+      "taskSuccesses": 6,
+      "taskSuccessRate": 0.6666666666666666,
+      "errorRuns": 0,
+      "publicCheckSuccesses": 6,
+      "liveCalls": 9,
+      "repairSubmissions": 9,
+      "firstScores": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        16,
+        16,
+        16
+      ],
+      "finalScores": [
+        15,
+        15,
+        15,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "failedRuns": [
+        {
+          "id": "order/repeat-01/generic",
+          "status": "completed",
+          "failedIds": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        },
+        {
+          "id": "order/repeat-02/generic",
+          "status": "completed",
+          "failedIds": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        },
+        {
+          "id": "order/repeat-03/generic",
+          "status": "completed",
+          "failedIds": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        }
+      ],
+      "usage": {
+        "input": 34740,
+        "cacheRead": 263040,
+        "cacheWrite": 0,
+        "output": 2996,
+        "totalTokens": 300776
+      }
+    },
+    "counterexample": {
+      "plannedRuns": 9,
+      "recordedRuns": 9,
+      "taskSuccesses": 9,
+      "taskSuccessRate": 1,
+      "errorRuns": 0,
+      "publicCheckSuccesses": 9,
+      "liveCalls": 9,
+      "repairSubmissions": 9,
+      "firstScores": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        16,
+        16,
+        16
+      ],
+      "finalScores": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "failedRuns": [],
+      "usage": {
+        "input": 2280,
+        "cacheRead": 296064,
+        "cacheWrite": 0,
+        "output": 3130,
+        "totalTokens": 301474
+      }
+    }
+  },
+  "byCase": {
+    "order": {
+      "none": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 0,
+        "finalScores": [
+          15,
+          15,
+          15
+        ],
+        "repairSubmissions": [
+          0,
+          0,
+          0
+        ]
+      },
+      "generic": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 0,
+        "finalScores": [
+          15,
+          15,
+          15
+        ],
+        "repairSubmissions": [
+          1,
+          1,
+          1
+        ]
+      },
+      "counterexample": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 3,
+        "finalScores": [
+          18,
+          18,
+          18
+        ],
+        "repairSubmissions": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "leading_zero": {
+      "none": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 0,
+        "finalScores": [
+          15,
+          15,
+          15
+        ],
+        "repairSubmissions": [
+          0,
+          0,
+          0
+        ]
+      },
+      "generic": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 3,
+        "finalScores": [
+          18,
+          18,
+          18
+        ],
+        "repairSubmissions": [
+          1,
+          1,
+          1
+        ]
+      },
+      "counterexample": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 3,
+        "finalScores": [
+          18,
+          18,
+          18
+        ],
+        "repairSubmissions": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "empty_zero": {
+      "none": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 0,
+        "finalScores": [
+          16,
+          16,
+          16
+        ],
+        "repairSubmissions": [
+          0,
+          0,
+          0
+        ]
+      },
+      "generic": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 3,
+        "finalScores": [
+          18,
+          18,
+          18
+        ],
+        "repairSubmissions": [
+          1,
+          1,
+          1
+        ]
+      },
+      "counterexample": {
+        "plannedRuns": 3,
+        "recordedRuns": 3,
+        "taskSuccesses": 3,
+        "finalScores": [
+          18,
+          18,
+          18
+        ],
+        "repairSubmissions": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "usage": {
+    "input": 37020,
+    "cacheRead": 559104,
+    "cacheWrite": 0,
+    "output": 6126,
+    "totalTokens": 602250
+  }
+}

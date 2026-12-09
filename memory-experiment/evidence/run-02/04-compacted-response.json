@@ -1,0 +1,37 @@
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "toolCall",
+      "id": "call_wHmg2uxQQ5Uj8ewPMkEtt8Rw",
+      "name": "submit_code",
+      "arguments": {
+        "code": "import csv\nimport io\n\ndef clean_csv(text: str) -> str:\n    # Use StringIO to simulate file for csv.reader and csv.writer\n    input_io = io.StringIO(text)\n    reader = csv.DictReader(input_io)\n\n    # We want to keep only these columns in this order\n    wanted_columns = ['order_id', 'customer', 'amount_cent']\n\n    # Dictionary to store last occurrence of each order_id\n    # Key: order_id, Value: dict of the row\n    last_occurrence = {}\n\n    # Track the order of last occurrences by storing order_ids in list\n    order_ids_in_order = []\n\n    for row in reader:\n        order_id = row['order_id']\n        # If order_id seen before, remove old occurrence from order_ids_in_order\n        if order_id in last_occurrence:\n            # Remove old occurrence\n            order_ids_in_order.remove(order_id)\n        # Append current occurrence\n        order_ids_in_order.append(order_id)\n        # Store the whole row\n        last_occurrence[order_id] = row\n\n    # Prepare output\n    output_io = io.StringIO()\n    writer = csv.writer(output_io, lineterminator='\\n')\n\n    # Write header\n    writer.writerow(wanted_columns)\n\n    # If no data rows, just return header\n    if not order_ids_in_order:\n        return output_io.getvalue()\n\n    for order_id in order_ids_in_order:\n        row = last_occurrence[order_id]\n        # Extract wanted columns\n        order_id_val = row['order_id']  # keep as string, preserve leading zeros\n        customer_val = row['customer']  # preserve original formatting\n        amount_cent_val = row['amount_cent']\n\n        # Process amount_cent according to rules\n        if amount_cent_val.strip() == '':\n            amount_cent_val = 'NA'\n        elif amount_cent_val == '0':\n            amount_cent_val = '0'\n        else:\n            # keep original formatting\n            pass\n\n        # Write row\n        writer.writerow([order_id_val, customer_val, amount_cent_val])\n\n    return output_io.getvalue()\n"
+      }
+    }
+  ],
+  "api": "openai-completions",
+  "provider": "experiment-provider",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "usage": {
+    "input": 1217,
+    "output": 499,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 1716,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "toolUse",
+  "timestamp": 1796011931270,
+  "responseId": "chatcmpl-Epn2Nqn8adlq4b9G6CamqsJPyTD2h",
+  "rawStopReason": "tool_calls",
+  "durationMs": 10716
+}

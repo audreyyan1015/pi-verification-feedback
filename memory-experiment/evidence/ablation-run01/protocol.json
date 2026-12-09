@@ -1,0 +1,81 @@
+{
+  "model": "gpt-4.1-mini-2025-04-14",
+  "api": "openai-completions",
+  "baseUrl": "https://api.openai.com/v1",
+  "temperature": 0,
+  "maxTokens": 4096,
+  "repeats": 3,
+  "conditions": [
+    "none",
+    "generic",
+    "counterexample"
+  ],
+  "groups": 27,
+  "maxSubmissionsPerGroup": 2,
+  "maxLiveCallsPerGroup": 2,
+  "maxLiveCallsTotal": 36,
+  "concurrency": 3,
+  "commonInputSource": "evidence/run-02/03-normal-request.json",
+  "initialInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "commonVisibleInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "coreIndex": "../pi/packages/agent/src/index.ts",
+  "coreLoop": "../pi/packages/agent/src/agent-loop.ts",
+  "coreLoopSha256": "a2c7dc92644bae8655a263e1f5b6ecca6a0d3057002f978e709ed27ec8dd5a92",
+  "sourceSha256": {
+    "verification-gate.ts": "521d1a7f1d808c6e0ff502f6fd1d2c737cb3ab514d0797689542f24064a7a9cc",
+    "ablation-cases.ts": "5d4099744c3be8f260f89b72f9d246042274040b4f4e4e3b0328c11f05284842",
+    "ablation-flow.test.ts": "0fc98cab84376d137b64ecfd67c3d32b4a49b4c97811cf390c1bce67d441a2e5",
+    "score.py": "6a31508e20c2b88df62395bb5cdcd56d20952aad7d43792eb71d6f8e8b02867a"
+  },
+  "detailsPolicy": "Remove details from every model-visible toolResult; retain full details in events and verification logs",
+  "repetitionPolicy": "Independent continuations from the same fixed failure at temperature zero; not independent task samples",
+  "denominatorPolicy": "Nine planned runs per condition; errors and missing repairs remain in the denominator and count as zero successes",
+  "overwritePolicy": "Never reuse an output directory or resample a failure automatically",
+  "cases": [
+    {
+      "id": "order",
+      "label": "重复订单保留了首次位置",
+      "provenance": "observed_model_failure",
+      "sourcePath": "evidence/run-02/normal/solution.py",
+      "mutationDescription": "未注入错误；逐字使用第 2 轮完整历史组实际生成的失败程序。",
+      "publicCase": {
+        "id": "last_position_order",
+        "input": "order_id,customer,amount_cent\nA,old,1\nB,b,2\nA,new,3\nC,c,4\n",
+        "expectedOutput": "order_id,customer,amount_cent\nB,b,2\nA,new,3\nC,c,4\n"
+      },
+      "firstCodeSha256": "18fc8b61800ff7c9ec236672932b22a7d2db0b4435ef7d083bac30957facd790",
+      "firstReplySha256": "5cce9858f961bb3d0801ac1af43a0a7e347306d57bdd0417204a9c33273e1edb",
+      "firstReplyOrigin": "recorded_reply_replay"
+    },
+    {
+      "id": "leading_zero",
+      "label": "订单编号丢失前导零",
+      "provenance": "injected",
+      "sourcePath": "evidence/run-01/normal/solution.py",
+      "mutationDescription": "受控注入：仅修改输出记录语句，将纯数字订单号先转整数再转文本，删除其前导零。其余代码保持正确种子原文。",
+      "publicCase": {
+        "id": "leading_zero",
+        "input": "order_id,customer,amount_cent\n00073,A,12\n",
+        "expectedOutput": "order_id,customer,amount_cent\n00073,A,12\n"
+      },
+      "firstCodeSha256": "0f2d107d5de470b913bb328dae7b2ca47269bd4b0775f6451595a1b931b796b2",
+      "firstReplySha256": "ec75ba88400814f975dd0d25051fa4f86fa9358047cdcbef2119dd8f4e2ec170",
+      "firstReplyOrigin": "injected_reply_replay"
+    },
+    {
+      "id": "empty_zero",
+      "label": "零金额被当作空金额",
+      "provenance": "injected",
+      "sourcePath": "evidence/run-01/normal/solution.py",
+      "mutationDescription": "受控注入：仅修改空金额判定条件，将文本 0 也送入 NA 分支。其余代码保持正确种子原文。",
+      "publicCase": {
+        "id": "zero_amount",
+        "input": "order_id,customer,amount_cent\nA,a,0\n",
+        "expectedOutput": "order_id,customer,amount_cent\nA,a,0\n"
+      },
+      "firstCodeSha256": "edb12855a98e1911ee78e629bb15f0f6e473c13f0e409ae91a8df408da8e1569",
+      "firstReplySha256": "e4fa34ff9ccca324de6ded2408dbaa652e1ee5619edcd104dc779cba0cdd1391",
+      "firstReplyOrigin": "injected_reply_replay"
+    }
+  ]
+}

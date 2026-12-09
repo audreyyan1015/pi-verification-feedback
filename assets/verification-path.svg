@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="576pt" height="180pt" viewBox="0 0 576 180" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T14:32:20.767354</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 180  L 576 180  L 576 0  L 0 0  z " style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 8.307692 64.6875  L 121.846154 64.6875  L 121.846154 29.25  L 8.307692 29.25  z " clip-path="url(#p6390f806e0)" style="fill: #eaf0f4; stroke: #647786; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 155.076923 64.6875  L 268.615385 64.6875  L 268.615385 29.25  L 155.076923 29.25  z " clip-path="url(#p6390f806e0)" style="fill: #eaf0f4; stroke: #647786; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 301.846154 64.6875  L 415.384615 64.6875  L 415.384615 29.25  L 301.846154 29.25  z " clip-path="url(#p6390f806e0)" style="fill: #eaf0f4; stroke: #647786; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 451.384615 64.6875  L 564.923077 64.6875  L 564.923077 29.25  L 451.384615 29.25  z " clip-path="url(#p6390f806e0)" style="fill: #eaf0f4; stroke: #647786; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 155.076923 160.3125  L 268.615385 160.3125  L 268.615385 117  L 155.076923 117  z " clip-path="url(#p6390f806e0)" style="fill: #eaf0f4; stroke: #647786; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 301.846154 160.3125  L 415.384615 160.3125  L 415.384615 117  L 301.846154 117  z " clip-path="url(#p6390f806e0)" style="fill: #f2ece7; stroke: #647786; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 451.384615 160.3125  L 564.923077 160.3125  L 564.923077 117  L 451.384615 117  z " clip-path="url(#p6390f806e0)" style="fill: #f2ece7; stroke: #647786; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 123.846004 47.25  Q 138.460717 47.25 152.181003 47.25  " clip-path="url(#p6390f806e0)" style="fill: none; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 148.981003 45.65  L 152.181003 47.25  L 148.981003 48.85  z " clip-path="url(#p6390f806e0)" style="fill: #526573; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 270.615234 47.25  Q 285.229947 47.25 298.950233 47.25  " clip-path="url(#p6390f806e0)" style="fill: none; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 295.750233 45.65  L 298.950233 47.25  L 295.750233 48.85  z " clip-path="url(#p6390f806e0)" style="fill: #526573; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 417.384127 47.25  Q 433.386188 47.25 448.493822 47.25  " clip-path="url(#p6390f806e0)" style="fill: none; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 445.293822 45.65  L 448.493822 47.25  L 445.293822 48.85  z " clip-path="url(#p6390f806e0)" style="fill: #526573; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 358.892308 66.689449  Q 358.892308 90.845208 358.892308 114.106539  " clip-path="url(#p6390f806e0)" style="fill: none; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 360.492308 110.906539  L 358.892308 114.106539  L 357.292308 110.906539  z " clip-path="url(#p6390f806e0)" style="fill: #526573; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 410.320053 65.911978  Q 442.523463 90.844049 474.019632 115.22857  " clip-path="url(#p6390f806e0)" style="fill: none; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 472.468818 112.004446  L 474.019632 115.22857  L 470.509845 114.534747  z " clip-path="url(#p6390f806e0)" style="fill: #526573; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 299.846304 138.375  Q 285.231591 138.375 271.511305 138.375  " clip-path="url(#p6390f806e0)" style="fill: none; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 274.711305 139.975  L 271.511305 138.375  L 274.711305 136.775  z " clip-path="url(#p6390f806e0)" style="fill: #526573; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 154.098974 136.631742  Q 124.212581 84.042232 67.552482 65.573084  " clip-path="url(#p6390f806e0)" style="fill: none; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 70.099064 68.086035  L 67.552482 65.573084  L 71.090791 65.043589  z " clip-path="url(#p6390f806e0)" style="fill: #526573; stroke: #526573; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" x="65" y="43" text-anchor="middle">首轮：重放初稿</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" x="65" y="55" text-anchor="middle">后续：真实 API</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(179.968576 43.801488)">Pi 调用提交工具</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(193.846154 54.93273)">保存源码</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(325.612806 43.987852)">运行 Python 程序</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(327.115385 55.574648)">比较实际与预期</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(481.153846 43.864664)">公开检查通过</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(490.153846 54.969398)">结束循环</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(184.468576 135.418289)">Pi 把反馈加入</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(180.346154 146.547492)">下一次模型请求</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(331.615385 135.332543)">返回测试输入</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(336.115385 146.60652)">与输出差异</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(476.653846 135.299777)">两次提交均失败</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(476.653846 146.467723)">记录失败并停止</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun', '宋体', serif; text-anchor: middle" x="433.107692" y="32.0625" transform="rotate(-0 433.107692 32.0625)">通过</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(331.261538 88.861)">首次</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(331.261538 97.33275)">失败</text>
+   </g>
+   <g id="text_10">
+    <g id="patch_16">
+     <path d="M 455.52 91.645875  L 480.48 91.645875  L 480.48 74.854125  L 455.52 74.854125  z " style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(456 80.990375)">第二次</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun', '宋体', serif" transform="translate(456 89.462125)">仍失败</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun', '宋体', serif; text-anchor: middle" x="81.415385" y="120.375" transform="rotate(-0 81.415385 120.375)">真实 API 续接</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6390f806e0">
+   <rect x="0" y="0" width="576" height="180"/>
+  </clipPath>
+ </defs>
+<text x="288" y="16" style="font-size: 9px; font-family: 'SimSun', '宋体', serif" text-anchor="middle">Pi 校验、工具执行与结果写回均真实运行</text></svg>

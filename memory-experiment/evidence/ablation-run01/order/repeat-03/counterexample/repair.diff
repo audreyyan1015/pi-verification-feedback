@@ -1,0 +1,70 @@
+--- submission-01/code.py
++++ solution.py
+@@ -2,51 +2,47 @@
+ import io
+ 
+ def clean_csv(text: str) -> str:
+-    # 读取输入CSV文本
+     input_io = io.StringIO(text)
+     reader = csv.DictReader(input_io)
+ 
+-    # 只保留需要的列
+     needed_cols = ['order_id', 'customer', 'amount_cent']
+ 
+-    # 如果输入只有表头，且不包含需要的列，输出只输出需要的表头
+     if reader.fieldnames is None:
+         output_io = io.StringIO()
+         writer = csv.DictWriter(output_io, fieldnames=needed_cols)
+         writer.writeheader()
+         return output_io.getvalue()
+ 
+-    # 记录订单最后出现的行数据，保持顺序
+     order_map = {}
+-    order_pos = []  # 记录order_id出现顺序
++    order_pos = []
+ 
+-    for row in reader:
++    # 先读取所有行，记录order_id最后出现的行索引
++    rows = list(reader)
++    last_pos = {}
++    for i, row in enumerate(rows):
+         order_id = row.get('order_id', '')
+-        if order_id == '':
+-            continue
+-        # 只保留需要的列
++        if order_id != '':
++            last_pos[order_id] = i
++
++    # 按最后出现的行索引排序order_id
++    sorted_order_ids = sorted(last_pos.items(), key=lambda x: x[1])
++
++    # 取最后出现的记录
++    for order_id, pos in sorted_order_ids:
++        row = rows[pos]
+         filtered_row = {col: row.get(col, '') for col in needed_cols}
+-
+-        # 处理amount_cent列
+         amount = filtered_row['amount_cent']
+         if amount.strip() == '':
+             filtered_row['amount_cent'] = 'NA'
+         else:
+-            # 保留原样，包括0
+             filtered_row['amount_cent'] = amount
+-
+-        # 如果order_id第一次出现，记录顺序
+-        if order_id not in order_map:
+-            order_pos.append(order_id)
+-        # 更新最后出现的记录
+         order_map[order_id] = filtered_row
+ 
+-    # 输出CSV文本
+     output_io = io.StringIO()
+     writer = csv.DictWriter(output_io, fieldnames=needed_cols, lineterminator='\n')
+     writer.writeheader()
+ 
+-    for oid in order_pos:
+-        writer.writerow(order_map[oid])
++    for order_id, _ in sorted_order_ids:
++        writer.writerow(order_map[order_id])
+ 
+     return output_io.getvalue()

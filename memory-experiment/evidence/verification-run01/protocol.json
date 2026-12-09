@@ -1,0 +1,28 @@
+{
+  "model": "gpt-4.1-mini-2025-04-14",
+  "api": "openai-completions",
+  "temperature": 0,
+  "maxTokens": 4096,
+  "maxLiveCalls": 2,
+  "commonInputSource": "evidence/run-02/03-normal-request.json",
+  "inputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "firstReplySources": {
+    "normal": "evidence/run-01/03-normal-response.json",
+    "fault": "evidence/run-02/03-normal-response.json",
+    "fixed": "evidence/run-02/03-normal-response.json"
+  },
+  "firstReplyHashes": {
+    "normal": "779803f9c54d219393092e3e78fcdefab0663275e45160388da6be8ae4801fd9",
+    "fault": "5cce9858f961bb3d0801ac1af43a0a7e347306d57bdd0417204a9c33273e1edb",
+    "fixed": "5cce9858f961bb3d0801ac1af43a0a7e347306d57bdd0417204a9c33273e1edb"
+  },
+  "coreIndex": "../pi/packages/agent/src/index.ts",
+  "coreLoop": "../pi/packages/agent/src/agent-loop.ts",
+  "coreLoopSha256": "a2c7dc92644bae8655a263e1f5b6ecca6a0d3057002f978e709ed27ec8dd5a92",
+  "verification": {
+    "normal": "disabled",
+    "fault": "disabled",
+    "fixed": "enabled"
+  },
+  "initialReplyMode": "Replay of recorded real provider responses; subsequent fixed-group requests are live"
+}

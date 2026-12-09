@@ -1,0 +1,11 @@
+{
+  "reference_passed": 18,
+  "reference_total": 18,
+  "mutant": "keeps first-seen key order instead of last-position order",
+  "mutation_failed_checks": [
+    "last_position_order",
+    "duplicate_empty_amount",
+    "all_latest_positions"
+  ],
+  "mutation_passed": 15
+}

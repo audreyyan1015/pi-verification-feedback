@@ -1,0 +1,20 @@
+{
+  "purpose": "Feedback repair of an observed implementation error; not evidence of compaction forgetting",
+  "source": "run-02/normal",
+  "sourceRequestSha256": "0664e3d18c4d8d0456d531b61802e011cb464fac2c5a06a92b4cca68a7a78104",
+  "sourceMessagesSha256": "e6773d797fc9295de2263b93df49ee8c77a62b8672e720d5c7c0912cfb1539dd",
+  "sourceCodeSha256": "18fc8b61800ff7c9ec236672932b22a7d2db0b4435ef7d083bac30957facd790",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "api": "openai-completions",
+  "baseUrl": "https://api.openai.com/v1",
+  "temperature": 0,
+  "maxTokens": 4096,
+  "maxModelCalls": 2,
+  "feedbackCases": [
+    "last_position_order"
+  ],
+  "appendedRecordedRoles": [
+    "assistant",
+    "toolResult"
+  ]
+}

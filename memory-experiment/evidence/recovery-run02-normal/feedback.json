@@ -1,0 +1,7 @@
+{
+  "caseId": "last_position_order",
+  "input": "order_id,customer,amount_cent\nA,old,1\nB,b,2\nA,new,3\nC,c,4\n",
+  "actualOutput": "order_id,customer,amount_cent\nA,new,3\nB,b,2\nC,c,4\n",
+  "expectedOutput": "order_id,customer,amount_cent\nB,b,2\nA,new,3\nC,c,4\n",
+  "text": "上一版 clean_csv 在下面这个测试输入上的输出与预期不一致。请根据这一个测试结果修正代码，通过 submit_code 提交完整的 Python 模块。\n输入 CSV：\norder_id,customer,amount_cent\nA,old,1\nB,b,2\nA,new,3\nC,c,4\n\n上一版的实际输出：\norder_id,customer,amount_cent\nA,new,3\nB,b,2\nC,c,4\n\n预期输出：\norder_id,customer,amount_cent\nB,b,2\nA,new,3\nC,c,4\n"
+}

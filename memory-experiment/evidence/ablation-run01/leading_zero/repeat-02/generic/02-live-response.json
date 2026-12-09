@@ -1,0 +1,40 @@
+{
+  "origin": "live",
+  "response": {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "toolCall",
+        "id": "call_YMDw9iReHcyZseKA5PM4Qv50",
+        "name": "submit_code",
+        "arguments": {
+          "code": "import csv\nimport io\n\ndef clean_csv(text: str) -> str:\n    input_io = io.StringIO(text)\n    reader = csv.DictReader(input_io)\n\n    order_map = {}\n    order_keys = []\n\n    for row in reader:\n        order_id = row.get('order_id', '')\n        if order_id == '':\n            continue\n        customer = row.get('customer', '')\n        amount_cent = row.get('amount_cent', '')\n\n        # 处理 amount_cent 字段\n        if amount_cent.strip() == '':\n            amount_cent_clean = 'NA'\n        else:\n            amount_cent_clean = amount_cent\n\n        if order_id in order_map:\n            order_keys.remove(order_id)\n        order_map[order_id] = (customer, amount_cent_clean)\n        order_keys.append(order_id)\n\n    output_io = io.StringIO()\n    writer = csv.writer(output_io, lineterminator='\\n')\n    writer.writerow(['order_id', 'customer', 'amount_cent'])\n\n    for oid in order_keys:\n        customer, amount_cent_clean = order_map[oid]\n        # 保留 order_id 原始字符串，不转换为数字\n        writer.writerow([oid, customer, amount_cent_clean])\n\n    return output_io.getvalue()\n"
+        }
+      }
+    ],
+    "api": "openai-completions",
+    "provider": "experiment-provider",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "usage": {
+      "input": 56,
+      "output": 309,
+      "cacheRead": 33024,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 33389,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    },
+    "stopReason": "toolUse",
+    "timestamp": 1796014556312,
+    "responseId": "chatcmpl-EpnijNCQX3eI9VV3wVDtZawFtYMdh",
+    "rawStopReason": "tool_calls",
+    "durationMs": 9481
+  }
+}

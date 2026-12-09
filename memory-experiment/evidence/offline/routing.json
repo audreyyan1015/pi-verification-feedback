@@ -1,0 +1,12 @@
+{
+  "label": "offline-mechanism-test",
+  "notCapabilityEvidence": true,
+  "historyMessages": 41,
+  "tokensBefore": 16175,
+  "summaryCalls": 2,
+  "firstKeptEntryId": "0f7cab62",
+  "isSplitTurn": true,
+  "summaryRequestContainsOriginalRequirements": true,
+  "compactedContainsOriginalRequirements": false,
+  "restoredContainsOriginalRequirements": true
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "number": 1,
+    "origin": "injected_reply_replay",
+    "status": "toolUse",
+    "requestSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+    "responseSha256": "ec75ba88400814f975dd0d25051fa4f86fa9358047cdcbef2119dd8f4e2ec170"
+  }
+]

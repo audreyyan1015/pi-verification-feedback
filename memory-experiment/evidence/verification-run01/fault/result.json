@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "inputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "initialProviderInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "firstReplySha256": "5cce9858f961bb3d0801ac1af43a0a7e347306d57bdd0417204a9c33273e1edb",
+  "replayCalls": 1,
+  "liveCalls": 0,
+  "submissions": 1,
+  "gateDecision": "saved_unverified",
+  "publicChecks": [
+    {
+      "submission": 1,
+      "status": "not_checked",
+      "decision": "saved_unverified"
+    }
+  ],
+  "passed": 15,
+  "total": 18,
+  "success": false
+}

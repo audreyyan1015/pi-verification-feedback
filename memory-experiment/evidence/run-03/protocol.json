@@ -1,0 +1,24 @@
+{
+  "baseline": "faac585884ae2c013a6b1400f3e9e77f10b34bac",
+  "config": {
+    "id": "gpt-4.1-mini-2025-04-14",
+    "baseUrl": "https://api.openai.com/v1",
+    "api": "openai-completions",
+    "contextWindow": 131072,
+    "maxTokens": 4096,
+    "temperature": 0,
+    "apiKeyEnv": "PI_EXPERIMENT_API_KEY"
+  },
+  "settings": {
+    "enabled": true,
+    "reserveTokens": 4096,
+    "keepRecentTokens": 500
+  },
+  "historySha256": "d81c3f606b181f0d87345bf8d3604fab4042ee51227819f7ce512d9ada78f510",
+  "finalPrompt": "数据检查完成了。现在请按前面已经确定的要求完成 clean_csv(text: str) -> str。只返回可直接保存为 .py 文件的 Python 源码，不要 Markdown 代码围栏或解释。",
+  "groups": [
+    "normal",
+    "compacted",
+    "repaired"
+  ]
+}

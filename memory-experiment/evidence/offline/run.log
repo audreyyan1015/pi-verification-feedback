@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 memory-experiment
+
+ ✓ ablation-cases.test.ts > retains a real correct seed that passes the independent eighteen checks 496ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > leaves context unchanged without a pinned snapshot 5ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > captures the complete latest user text and restores it after compaction 1ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > does not duplicate a requirement that remains in the uncompressed context 0ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > is idempotent when a context transform is applied twice 0ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > replaces the complete snapshot when the latest request is pinned again 0ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > respects an explicit clear event after compaction 0ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > reads only the selected branch's snapshot 0ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > restores the same requirement after repeated compaction and a session reload 0ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > ignores a persisted snapshot whose text is not the cited user's original text 0ms
+ ✓ constraint-memory.test.ts > explicit requirement memory over real Pi session projection > returns no snapshot when there is no textual user message 0ms
+ ✓ verification-gate.test.ts > verified submission gate > accepts the recorded correct program and saves the public verification 30ms
+ ✓ verification-gate.test.ts > verified submission gate > returns the observed counterexample and continues for the recorded failure 42ms
+ ✓ verification-gate.test.ts > verified submission gate > uses a caller-provided public case for execution, feedback, and logs 57ms
+ ✓ verification-gate.test.ts > verified submission gate > generic feedback conceals case details for 'wrong output' 39ms
+ ✓ verification-gate.test.ts > verified submission gate > generic feedback conceals case details for 'runtime error' 45ms
+ ✓ ablation-cases.test.ts > reproduces only the declared failures for order 511ms
+ ✓ verification-gate.test.ts > verified submission gate > keeps declarations and the two-submission limit equal across feedback modes 82ms
+ ✓ verification-gate.test.ts > verified submission gate > records a failed submission followed by a passing repair 51ms
+ ✓ ablation-flow.test.ts > keeps fixed replies and removes verifier details from model-visible tool results 5ms
+ ↓ ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+ ✓ verification-flow.test.ts > has recorded submission replies and a shared continuation input 4ms
+ ↓ verification-flow.test.ts > runs normal, fault, and fixed submission paths with an identical fault/fixed first reply
+ ✓ verification-gate.test.ts > verified submission gate > keeps public-case success distinct from the independent eighteen-case assessment 474ms
+ ✓ verification-gate.test.ts > verified submission gate > stops after two failed submissions and leaves the failure explicit 49ms
+ ✓ verification-gate.test.ts > verified submission gate > reports invalid Python as executable feedback 24ms
+ ✓ ablation-cases.test.ts > reproduces only the declared failures for leading_zero 435ms
+ ✓ harness.test.ts > records the real summary requests and restores source requirements after compaction 14ms
+ ✓ verification-gate.test.ts > verified submission gate > reports a non-string result without marking the task complete 33ms
+ ✓ verification-gate.test.ts > verified submission gate > turns a short execution timeout into feedback 103ms
+ ✓ verification-gate.test.ts > verified submission gate > baseline saves and stops without running Python 1ms
+ ✓ verification-gate.test.ts > verified submission gate > does not expose inherited API credentials to the Python candidate 23ms
+ ✓ verification-gate.test.ts > verification controls the real Pi loop > ends the normal path after one model call 28ms
+ ✓ verification-gate.test.ts > verification controls the real Pi loop > uses verification feedback to run one repair turn and then stops 46ms
+ ✓ ablation-cases.test.ts > reproduces only the declared failures for empty_zero 392ms
+ ✓ ablation-cases.test.ts > matches every public counterexample to the independently defined scorer case 34ms
+
+ Test Files  6 passed (6)
+      Tests  34 passed | 2 skipped (36)
+   Start at  12:54:53
+   Duration  2.16s (transform 4.46s, setup 0ms, import 5.84s, tests 3.03s, environment 1ms)
+
+JSON report written to memory-experiment/evidence/offline/vitest.json

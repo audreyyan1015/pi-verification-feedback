@@ -1,0 +1,27 @@
+{
+  "extends": "../pi/tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "typeRoots": [
+      "../pi/node_modules/@types"
+    ]
+  },
+  "include": [
+    "constraint-memory.ts",
+    "constraint-memory.test.ts",
+    "tasks.ts",
+    "harness.test.ts",
+    "live.test.ts",
+    "recovery.test.ts",
+    "../pi/packages/coding-agent/src/utils/highlight-js.d.ts",
+    "verification-gate.ts",
+    "verification-gate.test.ts",
+    "verification-flow.test.ts",
+    "ablation-cases.ts",
+    "ablation-cases.test.ts",
+    "ablation-flow.test.ts"
+  ],
+  "exclude": []
+}

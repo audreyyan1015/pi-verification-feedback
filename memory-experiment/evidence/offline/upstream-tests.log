@@ -1,0 +1,128 @@
+
+ RUN  v4.1.12 .
+
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > empty entries returns empty context 2ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > single user message 1ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > simple conversation 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > tracks thinking level changes 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > tracks model from assistant message 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > tracks model from model change entry 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > includes summary before kept messages 1ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > handles compaction keeping from first message 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > multiple compactions uses latest 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > buildContextEntries returns compaction-aware entries including custom entries 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > keeps settings from the full path after compaction 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with branches > follows path to specified leaf 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with branches > includes branch summary in path 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with branches > complex tree with multiple branches and compaction 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > edge cases > uses last entry when leafId not found 0ms
+ ✓ pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > edge cases > handles orphaned entries gracefully 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > empty entries returns empty context 2ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > single user message 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > simple conversation 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > tracks thinking level changes 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > tracks model from assistant message 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > trivial cases > tracks model from model change entry 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > includes summary before kept messages 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > handles compaction keeping from first message 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > multiple compactions uses latest 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > buildContextEntries returns compaction-aware entries including custom entries 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with compaction > keeps settings from the full path after compaction 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with branches > follows path to specified leaf 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with branches > includes branch summary in path 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > with branches > complex tree with multiple branches and compaction 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > edge cases > uses last entry when leafId not found 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/session-manager/build-context.test.ts > buildSessionContext > edge cases > handles orphaned entries gracefully 0ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > uses the provided thinking level for reasoning-capable models 4ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > preserves the string result from generateSummary 1ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > uses fresh routing sessions without prompt caching 2ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > honors caller-supplied routing session and tool choice without prompt caching 0ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > preserves the previous summary without an empty history request for a split turn 1ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > applies custom instructions to the turn prefix summary of a split turn 0ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > rejects tool calls from conversation summaries 1ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > rejects tool calls from split-turn summaries 0ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > rejects a length-limited history summary 1ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > rejects a length-limited split-turn summary 0ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > does not set reasoning when thinking is off 1ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > does not set reasoning for non-reasoning models 0ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > leaves Anthropic refusal fallback handling to pi-ai model metadata 0ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > does not set Anthropic refusal fallback for models without allowed fallback targets 0ms
+ ✓ pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > combines usage from split-turn summaries 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > uses the provided thinking level for reasoning-capable models 4ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > preserves the string result from generateSummary 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > uses fresh routing sessions without prompt caching 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > honors caller-supplied routing session and tool choice without prompt caching 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > preserves the previous summary without an empty history request for a split turn 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > applies custom instructions to the turn prefix summary of a split turn 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > rejects tool calls from conversation summaries 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > rejects tool calls from split-turn summaries 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > rejects a length-limited history summary 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > rejects a length-limited split-turn summary 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > does not set reasoning when thinking is off 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > does not set reasoning for non-reasoning models 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > leaves Anthropic refusal fallback handling to pi-ai model metadata 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > does not set Anthropic refusal fallback for models without allowed fallback targets 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction-summary-reasoning.test.ts > generateSummary reasoning options > combines usage from split-turn summaries 1ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > Token calculation > should calculate total context tokens from usage 2ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > Token calculation > should handle zero values 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > getLastAssistantUsage > should find the last non-aborted assistant message usage 1ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > getLastAssistantUsage > should skip aborted messages 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > getLastAssistantUsage > should skip all-zero assistant usage 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > getLastAssistantUsage > should return undefined if no assistant messages 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > estimateContextTokens > uses the last non-zero assistant usage as the context anchor 1ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > shouldCompact > should return true when context exceeds threshold 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > shouldCompact > should return false when disabled 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should find cut point based on actual token differences 1ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should return startIndex if no valid cut points in range 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should keep everything if all messages fit within budget 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should indicate split turn when cutting at assistant message 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should budget context-visible custom message entries 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should fall back to the latest valid cut point before oversized trailing tool results 2ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should load all messages when no compaction 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should handle single compaction 1ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should handle multiple compactions (only latest matters) 1ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should keep all messages when firstKeptEntryId is first entry 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should track model and thinking level changes 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > prepareCompaction > does not treat system messages as conversation history 1ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > prepareCompaction with previous compaction > should skip repeated compactions when kept messages still fit 0ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > prepareCompaction with previous compaction > should re-summarize previously kept messages when the recent window moves past them 1ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > Large session fixture > should parse the large session 14ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > Large session fixture > should find cut point in large session 20ms
+ ✓ pi/packages/coding-agent/test/compaction.test.ts > Large session fixture > should load session correctly 7ms
+ ↓ pi/packages/coding-agent/test/compaction.test.ts > LLM summarization > should generate a compaction result for the large session
+ ↓ pi/packages/coding-agent/test/compaction.test.ts > LLM summarization > should produce valid session after compaction
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > Token calculation > should calculate total context tokens from usage 2ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > Token calculation > should handle zero values 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > getLastAssistantUsage > should find the last non-aborted assistant message usage 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > getLastAssistantUsage > should skip aborted messages 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > getLastAssistantUsage > should skip all-zero assistant usage 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > getLastAssistantUsage > should return undefined if no assistant messages 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > estimateContextTokens > uses the last non-zero assistant usage as the context anchor 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > shouldCompact > should return true when context exceeds threshold 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > shouldCompact > should return false when disabled 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should find cut point based on actual token differences 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should return startIndex if no valid cut points in range 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should keep everything if all messages fit within budget 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should indicate split turn when cutting at assistant message 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should budget context-visible custom message entries 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > findCutPoint > should fall back to the latest valid cut point before oversized trailing tool results 2ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should load all messages when no compaction 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should handle single compaction 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should handle multiple compactions (only latest matters) 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should keep all messages when firstKeptEntryId is first entry 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > buildSessionContext > should track model and thinking level changes 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > prepareCompaction > does not treat system messages as conversation history 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > prepareCompaction with previous compaction > should skip repeated compactions when kept messages still fit 0ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > prepareCompaction with previous compaction > should re-summarize previously kept messages when the recent window moves past them 1ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > Large session fixture > should parse the large session 21ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > Large session fixture > should find cut point in large session 19ms
+ ✓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > Large session fixture > should load session correctly 7ms
+ ↓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > LLM summarization > should generate a compaction result for the large session
+ ↓ assignment/.work/replay-fki57egr/pi/packages/coding-agent/test/compaction.test.ts > LLM summarization > should produce valid session after compaction
+
+ Test Files  6 passed (6)
+      Tests  114 passed | 4 skipped (118)
+   Start at  12:05:35
+   Duration  1.51s (transform 4.57s, setup 0ms, import 6.47s, tests 164ms, environment 0ms)
+
+JSON report written to memory-experiment/evidence/offline/upstream-tests.json

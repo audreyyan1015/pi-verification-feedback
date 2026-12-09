@@ -1,0 +1,101 @@
+{
+  "model": "gpt-4.1-mini-2025-04-14",
+  "temperature": 0,
+  "tasks": 1,
+  "repetitions": 3,
+  "results": [
+    {
+      "trial": "run-01",
+      "groups": {
+        "normal": {
+          "passed": 18,
+          "total": 18,
+          "success": true,
+          "failed_checks": []
+        },
+        "compacted": {
+          "passed": 18,
+          "total": 18,
+          "success": true,
+          "failed_checks": []
+        },
+        "repaired": {
+          "passed": 15,
+          "total": 18,
+          "success": false,
+          "failed_checks": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        }
+      }
+    },
+    {
+      "trial": "run-02",
+      "groups": {
+        "normal": {
+          "passed": 15,
+          "total": 18,
+          "success": false,
+          "failed_checks": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        },
+        "compacted": {
+          "passed": 18,
+          "total": 18,
+          "success": true,
+          "failed_checks": []
+        },
+        "repaired": {
+          "passed": 18,
+          "total": 18,
+          "success": true,
+          "failed_checks": []
+        }
+      }
+    },
+    {
+      "trial": "run-03",
+      "groups": {
+        "normal": {
+          "passed": 18,
+          "total": 18,
+          "success": true,
+          "failed_checks": []
+        },
+        "compacted": {
+          "passed": 18,
+          "total": 18,
+          "success": true,
+          "failed_checks": []
+        },
+        "repaired": {
+          "passed": 15,
+          "total": 18,
+          "success": false,
+          "failed_checks": [
+            "last_position_order",
+            "duplicate_empty_amount",
+            "all_latest_positions"
+          ]
+        }
+      }
+    }
+  ],
+  "tokens": {
+    "input": 146774,
+    "output": 6970,
+    "total": 153744,
+    "calls": 15
+  },
+  "task_success": {
+    "normal": 2,
+    "compacted": 3,
+    "repaired": 1
+  },
+  "interpretation": "No compaction-induced constraint loss observed. All compacted continuations passed. Failures occurred despite visible constraints."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "order/repeat-02/none",
+  "caseId": "order",
+  "condition": "none",
+  "repeat": 2,
+  "status": "completed",
+  "provenance": "observed_model_failure",
+  "initialInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "firstReplySha256": "5cce9858f961bb3d0801ac1af43a0a7e347306d57bdd0417204a9c33273e1edb",
+  "firstCodeSha256": "18fc8b61800ff7c9ec236672932b22a7d2db0b4435ef7d083bac30957facd790",
+  "first": {
+    "passed": 15,
+    "total": 18,
+    "success": false,
+    "failedIds": [
+      "last_position_order",
+      "duplicate_empty_amount",
+      "all_latest_positions"
+    ]
+  },
+  "final": {
+    "passed": 15,
+    "total": 18,
+    "success": false,
+    "failedIds": [
+      "last_position_order",
+      "duplicate_empty_amount",
+      "all_latest_positions"
+    ]
+  },
+  "submissions": 1,
+  "repairSubmissions": 0,
+  "liveCalls": 0,
+  "usage": {
+    "input": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 0,
+    "totalTokens": 0
+  },
+  "publicChecks": [
+    {
+      "submission": 1,
+      "status": "not_checked",
+      "decision": "saved_unverified"
+    }
+  ],
+  "initialProviderInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "gateDecision": "saved_unverified"
+}

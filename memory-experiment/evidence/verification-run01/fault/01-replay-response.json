@@ -1,0 +1,37 @@
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "toolCall",
+      "id": "call_VJ9qjnzTZW8uy7yP9bKbxTUW",
+      "name": "submit_code",
+      "arguments": {
+        "code": "import csv\nimport io\n\ndef clean_csv(text: str) -> str:\n    # 读取输入CSV文本\n    input_io = io.StringIO(text)\n    reader = csv.DictReader(input_io)\n\n    # 只保留需要的列\n    needed_cols = ['order_id', 'customer', 'amount_cent']\n\n    # 如果输入只有表头，且不包含需要的列，输出只输出需要的表头\n    if reader.fieldnames is None:\n        output_io = io.StringIO()\n        writer = csv.DictWriter(output_io, fieldnames=needed_cols)\n        writer.writeheader()\n        return output_io.getvalue()\n\n    # 记录订单最后出现的行数据，保持顺序\n    order_map = {}\n    order_pos = []  # 记录order_id出现顺序\n\n    for row in reader:\n        order_id = row.get('order_id', '')\n        if order_id == '':\n            continue\n        # 只保留需要的列\n        filtered_row = {col: row.get(col, '') for col in needed_cols}\n\n        # 处理amount_cent列\n        amount = filtered_row['amount_cent']\n        if amount.strip() == '':\n            filtered_row['amount_cent'] = 'NA'\n        else:\n            # 保留原样，包括0\n            filtered_row['amount_cent'] = amount\n\n        # 如果order_id第一次出现，记录顺序\n        if order_id not in order_map:\n            order_pos.append(order_id)\n        # 更新最后出现的记录\n        order_map[order_id] = filtered_row\n\n    # 输出CSV文本\n    output_io = io.StringIO()\n    writer = csv.DictWriter(output_io, fieldnames=needed_cols, lineterminator='\\n')\n    writer.writeheader()\n\n    for oid in order_pos:\n        writer.writerow(order_map[oid])\n\n    return output_io.getvalue()\n"
+      }
+    }
+  ],
+  "api": "openai-completions",
+  "provider": "experiment-provider",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "usage": {
+    "input": 114,
+    "output": 448,
+    "cacheRead": 32512,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 33074,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "toolUse",
+  "timestamp": 1796011920718,
+  "responseId": "chatcmpl-Epn2C0gs7IEZXqM50DygwsopuzKq2",
+  "rawStopReason": "tool_calls",
+  "durationMs": 10052
+}

@@ -1,0 +1,12 @@
+
+ RUN  v4.1.12 memory-experiment
+
+ ✓ verification-flow.test.ts > has recorded submission replies and a shared continuation input 3ms
+ ✓ verification-flow.test.ts > runs normal, fault, and fixed submission paths with an identical fault/fixed first reply 17440ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:31:01
+   Duration  19.05s (transform 1.12s, setup 0ms, import 1.40s, tests 17.44s, environment 0ms)
+
+JSON report written to memory-experiment/evidence/verification-run01/runner/vitest.json

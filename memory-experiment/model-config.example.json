@@ -1,0 +1,8 @@
+{
+	"id": "YOUR_MODEL_ID",
+	"baseUrl": "https://YOUR_API_HOST/v1",
+	"contextWindow": 131072,
+	"maxTokens": 4096,
+	"temperature": 0,
+	"apiKeyEnv": "PI_EXPERIMENT_API_KEY"
+}

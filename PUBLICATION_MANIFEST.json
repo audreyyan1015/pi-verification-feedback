@@ -1,0 +1,582 @@
+{
+  "published_for": "LLM course project",
+  "prepared_at": "2026-12-09T16:44:58+08:00",
+  "repository": "https://github.com/audreyyan1015/pi-verification-feedback",
+  "source_package_sha256": "9fca82061f50171eee61aadc7d8365c6df2cbb1a4843e8643461865f6121a29b",
+  "policy": "Public derivative: author identifiers removed from report; only nonessential machine paths normalized in listed evidence files. Original code, model inputs/replies, assertions, scores, and content hashes retained.",
+  "normalized_files": [
+    {
+      "path": "memory-experiment/evidence/review-20261209.json",
+      "original_sha256": "091d117f3b6e06512c7e65455bf2aac7be85e1590b23a487842019dd50118c03",
+      "public_sha256": "1d9fa4984a58bb27377133a0e597f9fbcc0138d8d8b52630a80affbe8e1d6e3a",
+      "changes": [
+        "保留工具名和版本，移除本机安装目录"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-upstream-tests.json",
+      "original_sha256": "fb2d143f5395f292e89b2b70310180a79af1fe35688797452c6ca03140b75edc",
+      "public_sha256": "c9e06d515ff16aa8356928d36b6fed78aa20868b703700a24f636badf57225a0",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/judge/reference-score.json",
+      "original_sha256": "b5292dd9f1d4df8f6dc99540d7866b0c3f7240a5dce5cf12972e423bbf595181",
+      "public_sha256": "6bd67c2fd9112d9a4bd24db9f97a8798c4ec23b0fe714918ca0ef248f74268a8",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/protocol.json",
+      "original_sha256": "92bad8bc958af9a440a53c17fe85c42f09adf00b539eb7cfe20c1b30be2de0ee",
+      "public_sha256": "dfaf7a26a4aa62ac2212956ed375450d7a48043afda39040e440bd61af781992",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/live-launch/run.log",
+      "original_sha256": "a2774b357612f8b76caad5030dbe235dbb172c373b201a9eaface88d88df1b79",
+      "public_sha256": "c6c0c79e07f48c99d0aff958e12c87dbc7d24ff2f13f8dc8d0f3da8d4822c662",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/live-launch/vitest.json",
+      "original_sha256": "e32340292a6d5765e42cd5316928b4c3314bab5c5a1aea8e828a4f6b035be142",
+      "public_sha256": "f4937911e2f95f39f76bb3c655ea367be7ddd3023172d1d0dba9ce115454c41a",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/offline/run.log",
+      "original_sha256": "66366987197a846de4d7774351415927f3bc4a60e5bc99edcd65d27fa8eed378",
+      "public_sha256": "52c8c3e438e92e0fdfe6e0d3985479682a398ea4c57144fe411702d1e5a808e6",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/offline/upstream-tests.json",
+      "original_sha256": "f850b5ffd6c400871fbf0660c2237c5672f52f7f5a7e7a1396203c998d7981f6",
+      "public_sha256": "6953f7237911a0f710c83159f49c11f17483d2ae4522dc53289dca40bc136dc9",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/offline/upstream-tests.log",
+      "original_sha256": "d2a7582df65cdd7b710de65f1af930d7076f0964103a8dc45b249c76894068b4",
+      "public_sha256": "4d8911a69ce72156ee2de35ca71dee12ae71f27acbf44d3a63ec86d5e68b9c75",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/offline/vitest.json",
+      "original_sha256": "743c94b59909ba5457c0db10ae04051308deecbdd3480ae366381e5af2d58f49",
+      "public_sha256": "7efda146d0d049d820635221536f6522c72a2bcbacb933e0f68f4eec327b3078",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/recovery-run02-normal/before-score.json",
+      "original_sha256": "4bdd54e7d165208f2e80eb6440d10ea7b3d629e685116d95a63b3ad357e0ee9a",
+      "public_sha256": "ec30c52f7229af0e5ed379a996227bdddfb40c37506b8f37bd385cee3779fd10",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/recovery-run02-normal/run.log",
+      "original_sha256": "a5f9151c01c7460b85d415aa2e8f1640586aae8a253b45285066bc7f1d9fb668",
+      "public_sha256": "75501f454cbed7d6ea3e08008da93f56e513f9704e9f450e8486012d8a220184",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/recovery-run02-normal/score-stdout.txt",
+      "original_sha256": "c9f3288d25d56a4b4dc8e62e3c759bd3a8de03e7a364c8dffea3ec613f047a3b",
+      "public_sha256": "86f42101d7db91ba4bb9a5c0fe0ac7739b7993859ea0fbbc4f4194a57be73624",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/recovery-run02-normal/score.json",
+      "original_sha256": "c9f3288d25d56a4b4dc8e62e3c759bd3a8de03e7a364c8dffea3ec613f047a3b",
+      "public_sha256": "86f42101d7db91ba4bb9a5c0fe0ac7739b7993859ea0fbbc4f4194a57be73624",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/recovery-run02-normal/vitest.json",
+      "original_sha256": "6bd14c92920f374fbc5e0e6e8f2d680e12b9f4d03e4b24f0c3a6b91ecd97936a",
+      "public_sha256": "242650b4c075898872c0b9fb97c38dccb95437546718b0d0d632679df2fe90bd",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-01/results.json",
+      "original_sha256": "75000a9531456e07be867c54d9b202c2fe54b006091acecbed12fb7488e37a65",
+      "public_sha256": "cea63476578911e39385c501ed8c6265a8757bfc3ee78e22d5a4937743cea53a",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-01/status.json",
+      "original_sha256": "a571c61c910b6015075b1afbbe1f1cf80db604e777458a5a75cd2371da7de280",
+      "public_sha256": "69835fa8e774f297fb8fc3079c322e0ab2915430bafdb197de439d208331aff9",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-02/results.json",
+      "original_sha256": "b8cc7d9ae40e4f48507da9ece3198b5e546dbf5daaa2c084a39fb586a2051ba1",
+      "public_sha256": "490358ffb63bf8b94b8d4e38885274e774223d55d22cc1b121080522ec363490",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-02/status.json",
+      "original_sha256": "241b6a684015505e16c3722f05ee58bd59f62a6b6708c87f0a2b69ed96888ed8",
+      "public_sha256": "a56b0e1e6c66bc08dfd5a20b09fba300b297e0505620aca808347e0d86a2ee24",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-03/results.json",
+      "original_sha256": "9d9c9af879d92302f17b0470ab6dc1c5ce7262e940dfd1ecf2600de29a09cb94",
+      "public_sha256": "e317caf0b91e8ca56b1af21306e4da5502e11339c6bbb261ec557da325c56696",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-03/status.json",
+      "original_sha256": "5c8c7c21e0ca29e276badb0bf422709eb40bfe4f7282eb108a7b0c9be3cff8a2",
+      "public_sha256": "c5678d24612bf6b0bb091256ce3ecf0e53261e8bb296a0b150bdf8136c80d320",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/protocol.json",
+      "original_sha256": "d17f5cea1b1fbcfea7b9c14ebba6455223bd7f83ef8344c59114776e9172361d",
+      "public_sha256": "795b951d9e4f6de4313c7f7689a73e957938a228a54f441c36304b1e108b5284",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/fault/score-stdout.txt",
+      "original_sha256": "663710497a3d990479d27bde5592d78b06cde4d82262306a8d259094f3195bc8",
+      "public_sha256": "f324769b6e03078e1a542cf14e958e53ee95edf08833f9f50a3caa64e12d7a46",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/fault/score.json",
+      "original_sha256": "663710497a3d990479d27bde5592d78b06cde4d82262306a8d259094f3195bc8",
+      "public_sha256": "f324769b6e03078e1a542cf14e958e53ee95edf08833f9f50a3caa64e12d7a46",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/fixed/score-stdout.txt",
+      "original_sha256": "37827069619d6231fe0a9384c7c1af796103790251a35994acc7f701c98c319a",
+      "public_sha256": "944c906fdb0f9dbdd625a3ec68308b70fa31b4b6ca347407fb4143021b2dfc30",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/fixed/score.json",
+      "original_sha256": "37827069619d6231fe0a9384c7c1af796103790251a35994acc7f701c98c319a",
+      "public_sha256": "944c906fdb0f9dbdd625a3ec68308b70fa31b4b6ca347407fb4143021b2dfc30",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/normal/score-stdout.txt",
+      "original_sha256": "cade8b0f1e88efbe9ae9c92248149a2eccb9a9041500bec8493154f4fbf6d214",
+      "public_sha256": "9fe19e96f99ec0eda125790e0922153cd2ae34003cce89607ad1142d50e65090",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/normal/score.json",
+      "original_sha256": "cade8b0f1e88efbe9ae9c92248149a2eccb9a9041500bec8493154f4fbf6d214",
+      "public_sha256": "9fe19e96f99ec0eda125790e0922153cd2ae34003cce89607ad1142d50e65090",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/runner/run.log",
+      "original_sha256": "d88249cdae7522cb79a5ff0a41583fd31431bbbec7ed705574337e82d7525a29",
+      "public_sha256": "f91e45bb833498fb75a4526583a0a8a7a482fdd594621f39bfffc3c53270ec4c",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/verification-run01/runner/vitest.json",
+      "original_sha256": "123654f04235326ddcd4f5dd48046b8474bc1a9ac427b33148076cc12dc99702",
+      "public_sha256": "beaf063f8d3ff24f6b6df5c7c2a524e6f3b62a6e12b7842ffed049dc120faa6a",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-03/compacted/score.json",
+      "original_sha256": "29799d7f1dc279b15f6ff62fdd1d5b7b2f2fac867038375837a40ec4c9318ab8",
+      "public_sha256": "00b120884e0adc8db2c56526649b53d6151cdb4e0ad094d8bfc8d99d82e0aa4d",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-03/normal/score.json",
+      "original_sha256": "9b229e37066ed437e113d91108f36b9bc15a3602122ec7684bf275a6fd5fa0c4",
+      "public_sha256": "94bdd039a87c40a9875eb8ca43d05bda1cebca41bf2b10580904620326332526",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-03/repaired/score.json",
+      "original_sha256": "c4b9970e2bf4c500269cafefcf0171d90828f66b862a4883bce3eb4b491ab3f8",
+      "public_sha256": "a02530cd68bb65b4d127ba3c3ab0e9f1c598a3afac720bf53ded9b66423d107d",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-02/compacted/score.json",
+      "original_sha256": "03bb96e3bd1404f49d8ddca0901d8c207d4842fb3e7b3899aff38e9dd98ac29e",
+      "public_sha256": "1a18dcb94a036b674b4a47080e2abb83c8ca442b5ef1d2a146f567e66793fa8e",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-02/normal/score.json",
+      "original_sha256": "f5f4a9151a22596f4d9aa28c0e64aea72ce8787e4a5488fd4680c5cea95ad2ad",
+      "public_sha256": "89c1b13951ebd1553bb42eeb42a46c78e87c1951fcb3a5278921186b131ea68e",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-02/repaired/score.json",
+      "original_sha256": "4cd1fdcd0ba66058b6dd18cb14255b55e34265d696bb026903996a93f946d644",
+      "public_sha256": "cb5910b7358447d35fde0e0495f697391a916ce21c8f78aa753c97a0578a0e65",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-01/compacted/score.json",
+      "original_sha256": "719be8dd12ae3ad52386823c0483f8aad0c2b7ecdf29677d1b2cba6f4c9be0aa",
+      "public_sha256": "85ad5863cf945feee1261e91e47ba37902737abd6e394d3d3435b6f4a09b7dd0",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-01/normal/score.json",
+      "original_sha256": "e3f2693e2e8f3f454adf67cd54fb51323fd916e6a580319f70c0dd72de47a506",
+      "public_sha256": "7177865660af51771de9a080ad51ddfbe9961ea30e4981ea46b69e1747071ebb",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/run-01/repaired/score.json",
+      "original_sha256": "4d02d7a77fdf80461e1f4c2638902c3c322542d842905355fc76b19996d800f5",
+      "public_sha256": "fc593eb85f3cee88de7f2debfc6c0b7f6b5ebbdabcdcc597d49dd27457a8d380",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/runner/run.log",
+      "original_sha256": "01453ad96cada44935d309d05d5e64e8dc13196aa248bf3ab9cc5141548c26c6",
+      "public_sha256": "e428a6a6705151b4288633f709c3dcdec3894ea6480d31095eca5cda0221e9a2",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/runner/vitest.json",
+      "original_sha256": "9cc3040155af4371e5e547246dae3289c6e8182503477630d9386d2895268a10",
+      "public_sha256": "58b42be3c7be049de669d6a3e8549e9774966dcb2e47e7da148e9a08ebbadf67",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-03/counterexample/score.json",
+      "original_sha256": "9bbbbd3e30cdd48f0e19bafccdfe2c2d90a1ee67fbc60276451981974f05eec4",
+      "public_sha256": "9588d79f613ae44b44027746b64010166eef5d6fc0df32fe34ae4d402db513bb",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-03/generic/score.json",
+      "original_sha256": "c73e9eb5ed2ac8b19ee53b4739c4336d0fc1767bcf40510ae682a9bf02f6c8f7",
+      "public_sha256": "1ac9c3cbd3825119e5513922adeaa486201bdb2ec37e1c918c03701deb84b3fa",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-03/none/score.json",
+      "original_sha256": "2185f4766e9ab8b6f6439d943e751ffc946904e9dc7f9dc8c2eeb43d25fddb56",
+      "public_sha256": "f7f1a58dace162f1e20b3a7da30f4c2c16bcd78ebdee9a2087ae5138f8367c8b",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-02/counterexample/score.json",
+      "original_sha256": "a7ac841ad0d47455a18ec77e2f2f17d7b8693b3d0e204f2e55355f6841318029",
+      "public_sha256": "706a83b440a0ffe140fccf439e065c411c89e3d13786714342c14e21615fefba",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-02/generic/score.json",
+      "original_sha256": "cf47f51d22a1aa0712db7c726b7f9644fbc912ea45ccd06b2b415fae2cf96620",
+      "public_sha256": "809fb2cfc06582a970ba39de037e29670277f10ef1a6c41f35f7c824495f9239",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-02/none/score.json",
+      "original_sha256": "5f9cea797a9233c0f19bedd6e5a2e31ae443f6add56f0406df0f4348a60db09c",
+      "public_sha256": "bb06c48b640511f9938190ff0efc6dd6836ca939ae88c111f79d6d7bdc9d88e7",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-01/counterexample/score.json",
+      "original_sha256": "8ea1ea554ee9cb593de71d21473d716287e8ac442325ab04392caa85e6277eae",
+      "public_sha256": "c71ec8d9c3a341d9d3707ff29fe657b12a1a7f798b984d91fdd004d841d50011",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-01/generic/score.json",
+      "original_sha256": "5eaae6091f59b2b7ccf1d0753f758e6221a5ec91e34e0acc5078a03ec34dc7ed",
+      "public_sha256": "5b10dedc84babcc4b1eced6a8de6496a6f89866d874d1861e86e736277ff5396",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/order/repeat-01/none/score.json",
+      "original_sha256": "6084153abea47533a20ef2d4c0102e4a41fe8d42be26f486f7d6020e0f622d40",
+      "public_sha256": "ca126f8f17922f1b8676a6e5ecf33982de3abfaccdf7b87fd7c1400b1dcf6d06",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-03/counterexample/score.json",
+      "original_sha256": "dffdac4b7d8800d93778e26325e398e14b4c1502f10631a18bfc6d75eede6443",
+      "public_sha256": "616e96f974d07d30e273f91d69c946dcfc01c5a288e6f46e3e7ff41f75ddaf88",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-03/generic/score.json",
+      "original_sha256": "9009dd8253237ef2ed54e41d11614db65aeeac78d600dcf316f2a6896b3e8926",
+      "public_sha256": "25d91f7b03fc97f33212edb0411e6e3e6d3444cb4ebf0ea71d791b6bb594df41",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-03/none/score.json",
+      "original_sha256": "b8b662cb6c8e15237cd98447ad68a00b79cb9f9b896249712881215331fa8fdb",
+      "public_sha256": "d08825afc473c21a90802f0565b3883a22d371d49a76de941833e1ee75fc6330",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-02/counterexample/score.json",
+      "original_sha256": "76c3aaf9b80820c7b719fd1a77d0baa63857b5f3d52f26cf4b975aaef3377f62",
+      "public_sha256": "29ce023a8fcad1d9bc0c37926861822ae061be11a4872caff289001b12634ff0",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-02/generic/score.json",
+      "original_sha256": "0c0e8c43c09629668949238e69eed61c8279b45d64a29a974f8b1e792eb21e24",
+      "public_sha256": "e178ae8eb9d81b84922bd0a66fa9eb8b444cc291ea247385c6aa3c1f329341c2",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-02/none/score.json",
+      "original_sha256": "45bd68e7a69edbbc487b285483f45585df88743e1b5322db3f86fdcfa9da821d",
+      "public_sha256": "81c773cc56fdfe110749d0e40962ee881bab506dd7873c220ad9c4605e73801d",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-01/counterexample/score.json",
+      "original_sha256": "eb6cf7c3c894969603d4169969d1775f483f14b2815760e31dfa416353b7380a",
+      "public_sha256": "92a28ee123bfdc9b3a9dab2b831465443c9a7ba46d2930fe68e59d04460f21c1",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-01/generic/score.json",
+      "original_sha256": "677fa52814f2d377fc5172152d0132ccc7472529a4135ebacd6a882314709c3c",
+      "public_sha256": "528aeb91702f66781ea6e36b125fe9bb48d26679c110bdbff134f4602172fdc3",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/leading_zero/repeat-01/none/score.json",
+      "original_sha256": "a4fde65739346151fafff3c8832b59c92971c21655206cb38c31aa26ae991fee",
+      "public_sha256": "c173c121ea3d2ffd0fc220c92adef4e40fbb71c6605ed823cb0dba333a5b0058",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/initial/empty_zero/score.json",
+      "original_sha256": "f2144fe652cd4735f113d9b9fa5ef4c98a89f6b1eed36d1a04e04e01ff5c7a92",
+      "public_sha256": "71aa4aa83ec8a0af74ee96cf71fb7854b8090211b7294176e9f58ecdd0fbb4d1",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/initial/leading_zero/score.json",
+      "original_sha256": "789257758a232c5f3f3653f7e9dd24f48847ba8f5520cb977d4811bcdd834f50",
+      "public_sha256": "d7a22f505dbe78820fc7c1b3f04353734dbf18d6c9200221cf94bf1455e99e7f",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/initial/order/score.json",
+      "original_sha256": "778416ec19ca8380d5e5ace29dc0f8806ac378c24e0b5475b737c0fc999667fa",
+      "public_sha256": "eceab977ea0c9c4c24b21a52b0322938a4f5577e71d04a4510608753777ef374",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-03/counterexample/score.json",
+      "original_sha256": "9f79713407f67182e285954e715156d0df38a28c58d9c4cd426af173fef065f7",
+      "public_sha256": "46152dc2e60341eddfcdf3c56a09691faa859c9c2ef89658c1adc7fb695dcf23",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-03/generic/score.json",
+      "original_sha256": "acace7d848452acd9aec577219c53592cf721db98b8753c96a92e3c1fa407f90",
+      "public_sha256": "614ad1843e33bf1449a6fafdef6ba866486ff3434a2347ea9476fb877e190d07",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-03/none/score.json",
+      "original_sha256": "dced000b4523557060f8077d6d9771a6cd1c9642f143cf6d4a4c1a2d223571f1",
+      "public_sha256": "4b524e4f072c01028cc94916b38691627380bcf677989c6b3cbb1e9883f3f797",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-02/counterexample/score.json",
+      "original_sha256": "e01cfec3e28297989357c1f36f1d57fac824b54171fb8b8e057574b7476c260c",
+      "public_sha256": "1aab5365b0ef647dbd54205641152515e38007589c287f552d522a44453b5319",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-02/generic/score.json",
+      "original_sha256": "e91da0cc010a3354e31ef62d7ae420dddab9e12919c5725bc875299a2052b9a8",
+      "public_sha256": "600cb6bb78945f9f90b987ceb687085ddbf72f07dd82ddb797b3faa602a215d3",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-02/none/score.json",
+      "original_sha256": "7faf6377921f8c5e290e6f577168b47074676219065f21c9f358c0d6fa493f24",
+      "public_sha256": "ebecea2b76544bfb0e8855c9b9611f126dbb4b1674efa7e262372c86734eec09",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-01/counterexample/score.json",
+      "original_sha256": "d86c08675748611719f8d2bf390ae46ba5677d9f6476120835f83c0ba9651ca8",
+      "public_sha256": "c91d6fc56422c4c29bae14369b5ba8582b5a1258aa6fd7df5648ff3310d4c3ba",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-01/generic/score.json",
+      "original_sha256": "00c35f95b50af75192da029eb05906c239eebe5e2baed63fe16523fc2a6f6376",
+      "public_sha256": "91f84775f81a7ae050072e909e3001b840bf70a3089fe351d6b50214dbd9154b",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    },
+    {
+      "path": "memory-experiment/evidence/ablation-run01/empty_zero/repeat-01/none/score.json",
+      "original_sha256": "0927cffd8c823539c86c38b3e74522e5f758a6af63d0975ba35ccb71ced1616a",
+      "public_sha256": "aa875c61e54b650fdbb52e19cb478f1657007bfcde7a65197a2728112c09f201",
+      "changes": [
+        "将实验机器的绝对目录前缀改为相对路径"
+      ]
+    }
+  ],
+  "omitted_from_public_repository": [
+    "Named course-submission Markdown",
+    "DOCX and PDF containing course identity",
+    "Original submission ZIP"
+  ]
+}

@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 memory-experiment
+
+ ✓ live.test.ts > runs normal, compacted, and memory-restored continuations with real model responses 52966ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:11:41
+   Duration  54.74s (transform 1.26s, setup 0ms, import 1.56s, tests 52.97s, environment 0ms)
+
+JSON report written to memory-experiment/evidence/live-launch/vitest.json

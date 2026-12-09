@@ -1,0 +1,99 @@
+{
+  "topic": "验证反馈驱动的编程智能体自我纠错",
+  "core": "Pi v1.6.0",
+  "commit": "faac585884ae2c013a6b1400f3e9e77f10b34bac",
+  "verification": {
+    "status": "completed",
+    "liveCalls": 1,
+    "sameInitialProviderInput": true,
+    "sameFaultAndFixedFirstReply": true,
+    "groups": {
+      "normal": {
+        "status": "completed",
+        "inputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+        "initialProviderInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+        "firstReplySha256": "779803f9c54d219393092e3e78fcdefab0663275e45160388da6be8ae4801fd9",
+        "replayCalls": 1,
+        "liveCalls": 0,
+        "submissions": 1,
+        "gateDecision": "saved_unverified",
+        "publicChecks": [
+          {
+            "submission": 1,
+            "status": "not_checked",
+            "decision": "saved_unverified"
+          }
+        ],
+        "passed": 18,
+        "total": 18,
+        "success": true
+      },
+      "fault": {
+        "status": "completed",
+        "inputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+        "initialProviderInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+        "firstReplySha256": "5cce9858f961bb3d0801ac1af43a0a7e347306d57bdd0417204a9c33273e1edb",
+        "replayCalls": 1,
+        "liveCalls": 0,
+        "submissions": 1,
+        "gateDecision": "saved_unverified",
+        "publicChecks": [
+          {
+            "submission": 1,
+            "status": "not_checked",
+            "decision": "saved_unverified"
+          }
+        ],
+        "passed": 15,
+        "total": 18,
+        "success": false
+      },
+      "fixed": {
+        "status": "completed",
+        "inputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+        "initialProviderInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+        "firstReplySha256": "5cce9858f961bb3d0801ac1af43a0a7e347306d57bdd0417204a9c33273e1edb",
+        "replayCalls": 1,
+        "liveCalls": 1,
+        "submissions": 2,
+        "gateDecision": "verified",
+        "publicChecks": [
+          {
+            "submission": 1,
+            "status": "failed",
+            "decision": "continue"
+          },
+          {
+            "submission": 2,
+            "status": "passed",
+            "decision": "verified"
+          }
+        ],
+        "passed": 18,
+        "total": 18,
+        "success": true
+      }
+    }
+  },
+  "ablation": {
+    "groups": 27,
+    "live_calls": 18,
+    "task_successes": {
+      "none": 0,
+      "generic": 6,
+      "counterexample": 9
+    },
+    "planned_runs_per_condition": 9,
+    "case_types": 3,
+    "injected_case_types": 2,
+    "repeats": 3
+  },
+  "new_gate_tests_passed": 16,
+  "ablation_fixture_tests_passed": 5,
+  "offline_tests_passed": 34,
+  "offline_live_tests_skipped": 2,
+  "ablation_live_runner_tests_passed": 2,
+  "upstream_agent_loop_tests_passed": 40,
+  "static_checks": "passed",
+  "archived_compaction_experiment": "three_runs_complete_no_compaction_forgetting_observed"
+}

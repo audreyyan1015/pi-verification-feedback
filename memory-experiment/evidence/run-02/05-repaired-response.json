@@ -1,0 +1,37 @@
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "toolCall",
+      "id": "call_C8SUx9Z2O196OcRDSI6YykYG",
+      "name": "submit_code",
+      "arguments": {
+        "code": "import csv\nimport io\n\ndef clean_csv(text: str) -> str:\n    # 只保留这三列，且顺序固定\n    wanted_columns = ['order_id', 'customer', 'amount_cent']\n\n    # 用于存储最后出现的行数据，key是order_id，value是dict（列名->值）\n    last_rows = {}\n    # 记录order_id最后出现的顺序，用于排序输出\n    order_id_order = []\n\n    # 读取输入CSV\n    input_io = io.StringIO(text)\n    reader = csv.DictReader(input_io)\n\n    # 如果输入只有表头，直接输出表头\n    if reader.fieldnames is None:\n        # 无表头，输出固定表头\n        output_io = io.StringIO()\n        writer = csv.DictWriter(output_io, fieldnames=wanted_columns)\n        writer.writeheader()\n        return output_io.getvalue()\n\n    # 确认输入中包含所需列\n    for col in wanted_columns:\n        if col not in reader.fieldnames:\n            # 缺少必要列，输出只有表头\n            output_io = io.StringIO()\n            writer = csv.DictWriter(output_io, fieldnames=wanted_columns)\n            writer.writeheader()\n            return output_io.getvalue()\n\n    for row in reader:\n        order_id = row['order_id']\n        # 记录order_id最后出现的顺序\n        if order_id in last_rows:\n            # 已存在，先移除旧的顺序位置，后面再append，保证顺序是最后出现的顺序\n            order_id_order.remove(order_id)\n        order_id_order.append(order_id)\n\n        # 处理amount_cent字段\n        amount_cent_raw = row['amount_cent']\n        if amount_cent_raw.strip() == '':\n            amount_cent = 'NA'\n        elif amount_cent_raw == '0':\n            amount_cent = '0'\n        else:\n            amount_cent = amount_cent_raw\n\n        # 保存最后出现的行数据，只保留需要的列\n        last_rows[order_id] = {\n            'order_id': order_id,\n            'customer': row['customer'],\n            'amount_cent': amount_cent\n        }\n\n    # 输出CSV文本\n    output_io = io.StringIO()\n    writer = csv.DictWriter(output_io, fieldnames=wanted_columns, quoting=csv.QUOTE_MINIMAL)\n    writer.writeheader()\n\n    for oid in order_id_order:\n        row = last_rows[oid]\n        writer.writerow(row)\n\n    return output_io.getvalue()"
+      }
+    }
+  ],
+  "api": "openai-completions",
+  "provider": "experiment-provider",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "usage": {
+    "input": 1536,
+    "output": 601,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 2137,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "toolUse",
+  "timestamp": 1796011942445,
+  "responseId": "chatcmpl-Epn2ZGA7anuRkKKsefq5n5StsG898",
+  "rawStopReason": "tool_calls",
+  "durationMs": 13212
+}

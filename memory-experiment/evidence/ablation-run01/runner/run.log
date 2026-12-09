@@ -1,0 +1,93 @@
+
+ RUN  v4.1.12 memory-experiment
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-01/none: 15/18 -> 15/18; live=0; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-02/none: 15/18 -> 15/18; live=0; completed
+
+ ✓ ablation-flow.test.ts > keeps fixed replies and removes verifier details from model-visible tool results 5ms
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-01/generic: 15/18 -> 15/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-02/generic: 15/18 -> 15/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-03/none: 15/18 -> 15/18; live=0; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-01/counterexample: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-03/generic: 15/18 -> 15/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-01/none: 15/18 -> 15/18; live=0; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-03/counterexample: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-01/counterexample: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-02/none: 15/18 -> 15/18; live=0; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+order/repeat-02/counterexample: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-01/generic: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-03/none: 15/18 -> 15/18; live=0; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-03/generic: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-02/counterexample: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-01/none: 16/18 -> 16/18; live=0; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-02/generic: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+leading_zero/repeat-03/counterexample: 15/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-02/none: 16/18 -> 16/18; live=0; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-01/counterexample: 16/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-01/generic: 16/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-03/none: 16/18 -> 16/18; live=0; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-02/counterexample: 16/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-03/generic: 16/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-03/counterexample: 16/18 -> 18/18; live=1; completed
+
+stdout | ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions
+empty_zero/repeat-02/generic: 16/18 -> 18/18; live=1; completed
+
+ ✓ ablation-flow.test.ts > compares three feedback conditions for three failures with three repetitions 52154ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:55:27
+   Duration  53.79s (transform 1.13s, setup 0ms, import 1.42s, tests 52.16s, environment 0ms)
+
+JSON report written to memory-experiment/evidence/ablation-run01/runner/vitest.json

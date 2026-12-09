@@ -1,0 +1,50 @@
+{
+  "id": "empty_zero/repeat-02/generic",
+  "caseId": "empty_zero",
+  "condition": "generic",
+  "repeat": 2,
+  "status": "completed",
+  "provenance": "injected",
+  "initialInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "firstReplySha256": "e4fa34ff9ccca324de6ded2408dbaa652e1ee5619edcd104dc779cba0cdd1391",
+  "firstCodeSha256": "edb12855a98e1911ee78e629bb15f0f6e473c13f0e409ae91a8df408da8e1569",
+  "first": {
+    "passed": 16,
+    "total": 18,
+    "success": false,
+    "failedIds": [
+      "zero_amount",
+      "duplicate_empty_amount"
+    ]
+  },
+  "final": {
+    "passed": 18,
+    "total": 18,
+    "success": true,
+    "failedIds": []
+  },
+  "submissions": 2,
+  "repairSubmissions": 1,
+  "liveCalls": 1,
+  "usage": {
+    "input": 176,
+    "cacheRead": 32896,
+    "cacheWrite": 0,
+    "output": 334,
+    "totalTokens": 33406
+  },
+  "publicChecks": [
+    {
+      "submission": 1,
+      "status": "failed",
+      "decision": "continue"
+    },
+    {
+      "submission": 2,
+      "status": "passed",
+      "decision": "verified"
+    }
+  ],
+  "initialProviderInputSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+  "gateDecision": "verified"
+}

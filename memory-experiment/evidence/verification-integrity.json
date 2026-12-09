@@ -1,0 +1,6 @@
+{
+  "core_loop_matches_pinned_original": true,
+  "fault_fixed_first_code_identical": true,
+  "live_request_contains_failed_tool_result": true,
+  "private_key_removed": true
+}

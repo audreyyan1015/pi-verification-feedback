@@ -1,0 +1,13 @@
+{
+  "submission": 1,
+  "verification": {
+    "caseId": "last_position_order",
+    "status": "not_checked",
+    "passed": null,
+    "input": "order_id,customer,amount_cent\nA,old,1\nB,b,2\nA,new,3\nC,c,4\n",
+    "expectedOutput": "order_id,customer,amount_cent\nB,b,2\nA,new,3\nC,c,4\n",
+    "actualOutput": null,
+    "error": null
+  },
+  "decision": "saved_unverified"
+}

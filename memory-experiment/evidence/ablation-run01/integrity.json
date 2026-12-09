@@ -1,0 +1,6 @@
+{
+  "sameInputAcrossAllGroups": true,
+  "sameFirstReplyWithinEachCase": true,
+  "modelVisibleToolDetailsRemoved": true,
+  "realCallsCountedWithoutReplayUsage": true
+}

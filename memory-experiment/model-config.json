@@ -1,0 +1,9 @@
+{
+  "id": "gpt-4.1-mini-2025-04-14",
+  "baseUrl": "https://api.openai.com/v1",
+  "api": "openai-completions",
+  "contextWindow": 131072,
+  "maxTokens": 4096,
+  "temperature": 0,
+  "apiKeyEnv": "PI_EXPERIMENT_API_KEY"
+}

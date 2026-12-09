@@ -1,0 +1,37 @@
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "toolCall",
+      "id": "call_K191uGcAwmjGbU2tjvT9ktCD",
+      "name": "submit_code",
+      "arguments": {
+        "code": "import csv\nimport io\n\ndef clean_csv(text: str) -> str:\n    input_io = io.StringIO(text)\n    reader = csv.DictReader(input_io)\n\n    needed_cols = ['order_id', 'customer', 'amount_cent']\n\n    if reader.fieldnames is None:\n        output_io = io.StringIO()\n        writer = csv.DictWriter(output_io, fieldnames=needed_cols)\n        writer.writeheader()\n        return output_io.getvalue()\n\n    order_map = {}\n    order_pos = []\n\n    # 为了保证最后出现的顺序，先遍历所有行，记录order_id最后出现的索引\n    rows = list(reader)\n    last_pos = {}\n    for i, row in enumerate(rows):\n        order_id = row.get('order_id', '')\n        if order_id != '':\n            last_pos[order_id] = i\n\n    # 按最后出现的索引排序order_id\n    sorted_orders = sorted(last_pos.items(), key=lambda x: x[1])\n\n    # 取每个order_id最后出现的行\n    for order_id, pos in sorted_orders:\n        row = rows[pos]\n        filtered_row = {col: row.get(col, '') for col in needed_cols}\n        amount = filtered_row['amount_cent']\n        if amount.strip() == '':\n            filtered_row['amount_cent'] = 'NA'\n        else:\n            filtered_row['amount_cent'] = amount\n        order_map[order_id] = filtered_row\n\n    output_io = io.StringIO()\n    writer = csv.DictWriter(output_io, fieldnames=needed_cols, lineterminator='\\n')\n    writer.writeheader()\n\n    for order_id, _ in sorted_orders:\n        writer.writerow(order_map[order_id])\n\n    return output_io.getvalue()\n"
+      }
+    }
+  ],
+  "api": "openai-completions",
+  "provider": "experiment-provider",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "usage": {
+    "input": 683,
+    "output": 430,
+    "cacheRead": 32512,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 33625,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "toolUse",
+  "timestamp": 1796013064146,
+  "responseId": "chatcmpl-EpnKju3wcoWUMEAL2EvhEWMOhK5OU",
+  "rawStopReason": "tool_calls",
+  "durationMs": 15592
+}

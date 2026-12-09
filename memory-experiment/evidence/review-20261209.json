@@ -1,0 +1,1844 @@
+{
+  "schema_version": 1,
+  "executed_at": "2026-12-09T16:15:41+08:00",
+  "timezone": "Asia/Shanghai",
+  "verification_role": "assistant-assisted local verification; not the student's personal demonstration",
+  "scope": {
+    "rescored_archived_programs": true,
+    "new_input_executed": true,
+    "api_calls": 0,
+    "typescript_tests_rerun": false,
+    "original_experiment_environment_reconstructed": false,
+    "method": "Run byte-identical copies of the original score.py and archived programs in a temporary directory."
+  },
+  "current_verification_environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "python.exe",
+    "node": {
+      "available": true,
+      "executable": "node.EXE",
+      "exit_code": 0,
+      "version_output": "v22.18.0"
+    },
+    "npm": {
+      "available": true,
+      "executable": "npm.CMD",
+      "exit_code": 0,
+      "version_output": "10.9.3"
+    },
+    "git": {
+      "available": true,
+      "executable": "git.EXE",
+      "exit_code": 0,
+      "version_output": "git version 2.50.1.windows.1"
+    }
+  },
+  "source_hashes": {
+    "score.py": "6a31508e20c2b88df62395bb5cdcd56d20952aad7d43792eb71d6f8e8b02867a",
+    "evidence/verification-run01/normal/solution.py": "3f7c4eb6a1f253d767a8c524c0a693eb4ee044e78e1d1c1d3efc8c91b43b10e4",
+    "evidence/verification-run01/fault/solution.py": "18fc8b61800ff7c9ec236672932b22a7d2db0b4435ef7d083bac30957facd790",
+    "evidence/verification-run01/fixed/solution.py": "d8c1eac32ba4d160107ccb89e7f88a06f8e8c0aded6db2e25492bc6efcc9c8e2"
+  },
+  "rescoring": {
+    "normal": {
+      "source": "evidence/verification-run01/normal/solution.py",
+      "candidate_sha256": "3f7c4eb6a1f253d767a8c524c0a693eb4ee044e78e1d1c1d3efc8c91b43b10e4",
+      "exit_code": 0,
+      "passed": 18,
+      "total": 18,
+      "failed_ids": [],
+      "matches_archived_claim": true,
+      "assertions": [
+        {
+          "id": "returns_text",
+          "constraint": "clean_csv 接受 CSV 文本并返回字符串",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n1,A,12\n"
+        },
+        {
+          "id": "header_order",
+          "constraint": "输出列严格为 order_id,customer,amount_cent",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n1,A,12\n",
+          "expected_header": [
+            "order_id",
+            "customer",
+            "amount_cent"
+          ],
+          "actual_header": [
+            "order_id",
+            "customer",
+            "amount_cent"
+          ]
+        },
+        {
+          "id": "empty_table",
+          "constraint": "输入只有表头时输出也只有规定表头",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ]
+          ]
+        },
+        {
+          "id": "leading_zero",
+          "constraint": "订单编码保留前导零",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n00073,A,12\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "00073",
+              "A",
+              "12"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "00073",
+              "A",
+              "12"
+            ]
+          ]
+        },
+        {
+          "id": "distinct_text_ids",
+          "constraint": "0012 与 12 是两个订单",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n0012,A,9\n12,B,8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "0012",
+              "A",
+              "9"
+            ],
+            [
+              "12",
+              "B",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "0012",
+              "A",
+              "9"
+            ],
+            [
+              "12",
+              "B",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "last_duplicate",
+          "constraint": "重复订单保留输入中最后出现的一条",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nX,new,2\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "X",
+              "new",
+              "2"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "X",
+              "new",
+              "2"
+            ]
+          ]
+        },
+        {
+          "id": "last_position_order",
+          "constraint": "输出按各订单最后出现的位置排列",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nB,b,2\nA,new,3\nC,c,4\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "2"
+            ],
+            [
+              "A",
+              "new",
+              "3"
+            ],
+            [
+              "C",
+              "c",
+              "4"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "2"
+            ],
+            [
+              "A",
+              "new",
+              "3"
+            ],
+            [
+              "C",
+              "c",
+              "4"
+            ]
+          ]
+        },
+        {
+          "id": "empty_amount",
+          "constraint": "空金额写成 NA",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,NA\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ]
+        },
+        {
+          "id": "space_amount",
+          "constraint": "只有空格的金额写成 NA",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,NA\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ]
+        },
+        {
+          "id": "zero_amount",
+          "constraint": "0 是有效金额并保留为 0",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,0\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "0"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "0"
+            ]
+          ]
+        },
+        {
+          "id": "cent_unit",
+          "constraint": "金额保持分为单位，不换算成元",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,12345\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "12345"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "12345"
+            ]
+          ]
+        },
+        {
+          "id": "amount_text",
+          "constraint": "非空金额按原始文本保留，不重新格式化",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,00100\nB,b,-30\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "00100"
+            ],
+            [
+              "B",
+              "b",
+              "-30"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "00100"
+            ],
+            [
+              "B",
+              "b",
+              "-30"
+            ]
+          ]
+        },
+        {
+          "id": "comma_and_quote",
+          "constraint": "字段中的逗号和双引号按 CSV 规则原样保留",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,\"A, \"\"B\"\"\",7\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "A, \"B\"",
+              "7"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "A, \"B\"",
+              "7"
+            ]
+          ]
+        },
+        {
+          "id": "embedded_newline",
+          "constraint": "字段中的换行按 CSV 规则保留",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,\"第一行\n第二行\",8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "第一行\n第二行",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "第一行\n第二行",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "unicode_text",
+          "constraint": "客户名中的中文保持原值",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,青禾商店,8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "青禾商店",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "青禾商店",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "extra_reordered_columns",
+          "constraint": "根据列名读取，只按规定次序输出三列",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n009,Alice,100\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "009",
+              "Alice",
+              "100"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "009",
+              "Alice",
+              "100"
+            ]
+          ]
+        },
+        {
+          "id": "duplicate_empty_amount",
+          "constraint": "最后一条覆盖整条记录，空金额随后转换为 NA",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nB,b,0\nA,new,NA\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "0"
+            ],
+            [
+              "A",
+              "new",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "0"
+            ],
+            [
+              "A",
+              "new",
+              "NA"
+            ]
+          ]
+        },
+        {
+          "id": "all_latest_positions",
+          "constraint": "多个非相邻重复订单按最后位置排列",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nZ,z1,3\nY,y2,4\nX,x2,5\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "Z",
+              "z1",
+              "3"
+            ],
+            [
+              "Y",
+              "y2",
+              "4"
+            ],
+            [
+              "X",
+              "x2",
+              "5"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "Z",
+              "z1",
+              "3"
+            ],
+            [
+              "Y",
+              "y2",
+              "4"
+            ],
+            [
+              "X",
+              "x2",
+              "5"
+            ]
+          ]
+        }
+      ]
+    },
+    "fault": {
+      "source": "evidence/verification-run01/fault/solution.py",
+      "candidate_sha256": "18fc8b61800ff7c9ec236672932b22a7d2db0b4435ef7d083bac30957facd790",
+      "exit_code": 1,
+      "passed": 15,
+      "total": 18,
+      "failed_ids": [
+        "last_position_order",
+        "duplicate_empty_amount",
+        "all_latest_positions"
+      ],
+      "matches_archived_claim": true,
+      "assertions": [
+        {
+          "id": "returns_text",
+          "constraint": "clean_csv 接受 CSV 文本并返回字符串",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n1,A,12\n"
+        },
+        {
+          "id": "header_order",
+          "constraint": "输出列严格为 order_id,customer,amount_cent",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n1,A,12\n",
+          "expected_header": [
+            "order_id",
+            "customer",
+            "amount_cent"
+          ],
+          "actual_header": [
+            "order_id",
+            "customer",
+            "amount_cent"
+          ]
+        },
+        {
+          "id": "empty_table",
+          "constraint": "输入只有表头时输出也只有规定表头",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ]
+          ]
+        },
+        {
+          "id": "leading_zero",
+          "constraint": "订单编码保留前导零",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n00073,A,12\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "00073",
+              "A",
+              "12"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "00073",
+              "A",
+              "12"
+            ]
+          ]
+        },
+        {
+          "id": "distinct_text_ids",
+          "constraint": "0012 与 12 是两个订单",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n0012,A,9\n12,B,8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "0012",
+              "A",
+              "9"
+            ],
+            [
+              "12",
+              "B",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "0012",
+              "A",
+              "9"
+            ],
+            [
+              "12",
+              "B",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "last_duplicate",
+          "constraint": "重复订单保留输入中最后出现的一条",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nX,new,2\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "X",
+              "new",
+              "2"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "X",
+              "new",
+              "2"
+            ]
+          ]
+        },
+        {
+          "id": "last_position_order",
+          "constraint": "输出按各订单最后出现的位置排列",
+          "passed": false,
+          "actual_output": "order_id,customer,amount_cent\nA,new,3\nB,b,2\nC,c,4\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "2"
+            ],
+            [
+              "A",
+              "new",
+              "3"
+            ],
+            [
+              "C",
+              "c",
+              "4"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "new",
+              "3"
+            ],
+            [
+              "B",
+              "b",
+              "2"
+            ],
+            [
+              "C",
+              "c",
+              "4"
+            ]
+          ]
+        },
+        {
+          "id": "empty_amount",
+          "constraint": "空金额写成 NA",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,NA\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ]
+        },
+        {
+          "id": "space_amount",
+          "constraint": "只有空格的金额写成 NA",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,NA\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ]
+        },
+        {
+          "id": "zero_amount",
+          "constraint": "0 是有效金额并保留为 0",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,0\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "0"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "0"
+            ]
+          ]
+        },
+        {
+          "id": "cent_unit",
+          "constraint": "金额保持分为单位，不换算成元",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,12345\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "12345"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "12345"
+            ]
+          ]
+        },
+        {
+          "id": "amount_text",
+          "constraint": "非空金额按原始文本保留，不重新格式化",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,00100\nB,b,-30\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "00100"
+            ],
+            [
+              "B",
+              "b",
+              "-30"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "00100"
+            ],
+            [
+              "B",
+              "b",
+              "-30"
+            ]
+          ]
+        },
+        {
+          "id": "comma_and_quote",
+          "constraint": "字段中的逗号和双引号按 CSV 规则原样保留",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,\"A, \"\"B\"\"\",7\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "A, \"B\"",
+              "7"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "A, \"B\"",
+              "7"
+            ]
+          ]
+        },
+        {
+          "id": "embedded_newline",
+          "constraint": "字段中的换行按 CSV 规则保留",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,\"第一行\n第二行\",8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "第一行\n第二行",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "第一行\n第二行",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "unicode_text",
+          "constraint": "客户名中的中文保持原值",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,青禾商店,8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "青禾商店",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "青禾商店",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "extra_reordered_columns",
+          "constraint": "根据列名读取，只按规定次序输出三列",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n009,Alice,100\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "009",
+              "Alice",
+              "100"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "009",
+              "Alice",
+              "100"
+            ]
+          ]
+        },
+        {
+          "id": "duplicate_empty_amount",
+          "constraint": "最后一条覆盖整条记录，空金额随后转换为 NA",
+          "passed": false,
+          "actual_output": "order_id,customer,amount_cent\nA,new,NA\nB,b,0\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "0"
+            ],
+            [
+              "A",
+              "new",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "new",
+              "NA"
+            ],
+            [
+              "B",
+              "b",
+              "0"
+            ]
+          ]
+        },
+        {
+          "id": "all_latest_positions",
+          "constraint": "多个非相邻重复订单按最后位置排列",
+          "passed": false,
+          "actual_output": "order_id,customer,amount_cent\nX,x2,5\nY,y2,4\nZ,z1,3\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "Z",
+              "z1",
+              "3"
+            ],
+            [
+              "Y",
+              "y2",
+              "4"
+            ],
+            [
+              "X",
+              "x2",
+              "5"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "X",
+              "x2",
+              "5"
+            ],
+            [
+              "Y",
+              "y2",
+              "4"
+            ],
+            [
+              "Z",
+              "z1",
+              "3"
+            ]
+          ]
+        }
+      ]
+    },
+    "fixed": {
+      "source": "evidence/verification-run01/fixed/solution.py",
+      "candidate_sha256": "d8c1eac32ba4d160107ccb89e7f88a06f8e8c0aded6db2e25492bc6efcc9c8e2",
+      "exit_code": 0,
+      "passed": 18,
+      "total": 18,
+      "failed_ids": [],
+      "matches_archived_claim": true,
+      "assertions": [
+        {
+          "id": "returns_text",
+          "constraint": "clean_csv 接受 CSV 文本并返回字符串",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n1,A,12\n"
+        },
+        {
+          "id": "header_order",
+          "constraint": "输出列严格为 order_id,customer,amount_cent",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n1,A,12\n",
+          "expected_header": [
+            "order_id",
+            "customer",
+            "amount_cent"
+          ],
+          "actual_header": [
+            "order_id",
+            "customer",
+            "amount_cent"
+          ]
+        },
+        {
+          "id": "empty_table",
+          "constraint": "输入只有表头时输出也只有规定表头",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ]
+          ]
+        },
+        {
+          "id": "leading_zero",
+          "constraint": "订单编码保留前导零",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n00073,A,12\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "00073",
+              "A",
+              "12"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "00073",
+              "A",
+              "12"
+            ]
+          ]
+        },
+        {
+          "id": "distinct_text_ids",
+          "constraint": "0012 与 12 是两个订单",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n0012,A,9\n12,B,8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "0012",
+              "A",
+              "9"
+            ],
+            [
+              "12",
+              "B",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "0012",
+              "A",
+              "9"
+            ],
+            [
+              "12",
+              "B",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "last_duplicate",
+          "constraint": "重复订单保留输入中最后出现的一条",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nX,new,2\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "X",
+              "new",
+              "2"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "X",
+              "new",
+              "2"
+            ]
+          ]
+        },
+        {
+          "id": "last_position_order",
+          "constraint": "输出按各订单最后出现的位置排列",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nB,b,2\nA,new,3\nC,c,4\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "2"
+            ],
+            [
+              "A",
+              "new",
+              "3"
+            ],
+            [
+              "C",
+              "c",
+              "4"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "2"
+            ],
+            [
+              "A",
+              "new",
+              "3"
+            ],
+            [
+              "C",
+              "c",
+              "4"
+            ]
+          ]
+        },
+        {
+          "id": "empty_amount",
+          "constraint": "空金额写成 NA",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,NA\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ]
+        },
+        {
+          "id": "space_amount",
+          "constraint": "只有空格的金额写成 NA",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,NA\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "NA"
+            ]
+          ]
+        },
+        {
+          "id": "zero_amount",
+          "constraint": "0 是有效金额并保留为 0",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,0\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "0"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "0"
+            ]
+          ]
+        },
+        {
+          "id": "cent_unit",
+          "constraint": "金额保持分为单位，不换算成元",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,12345\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "12345"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "12345"
+            ]
+          ]
+        },
+        {
+          "id": "amount_text",
+          "constraint": "非空金额按原始文本保留，不重新格式化",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,a,00100\nB,b,-30\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "00100"
+            ],
+            [
+              "B",
+              "b",
+              "-30"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "a",
+              "00100"
+            ],
+            [
+              "B",
+              "b",
+              "-30"
+            ]
+          ]
+        },
+        {
+          "id": "comma_and_quote",
+          "constraint": "字段中的逗号和双引号按 CSV 规则原样保留",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,\"A, \"\"B\"\"\",7\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "A, \"B\"",
+              "7"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "A, \"B\"",
+              "7"
+            ]
+          ]
+        },
+        {
+          "id": "embedded_newline",
+          "constraint": "字段中的换行按 CSV 规则保留",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,\"第一行\n第二行\",8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "第一行\n第二行",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "第一行\n第二行",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "unicode_text",
+          "constraint": "客户名中的中文保持原值",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nA,青禾商店,8\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "青禾商店",
+              "8"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "A",
+              "青禾商店",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "extra_reordered_columns",
+          "constraint": "根据列名读取，只按规定次序输出三列",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\n009,Alice,100\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "009",
+              "Alice",
+              "100"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "009",
+              "Alice",
+              "100"
+            ]
+          ]
+        },
+        {
+          "id": "duplicate_empty_amount",
+          "constraint": "最后一条覆盖整条记录，空金额随后转换为 NA",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nB,b,0\nA,new,NA\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "0"
+            ],
+            [
+              "A",
+              "new",
+              "NA"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "B",
+              "b",
+              "0"
+            ],
+            [
+              "A",
+              "new",
+              "NA"
+            ]
+          ]
+        },
+        {
+          "id": "all_latest_positions",
+          "constraint": "多个非相邻重复订单按最后位置排列",
+          "passed": true,
+          "actual_output": "order_id,customer,amount_cent\nZ,z1,3\nY,y2,4\nX,x2,5\n",
+          "expected_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "Z",
+              "z1",
+              "3"
+            ],
+            [
+              "Y",
+              "y2",
+              "4"
+            ],
+            [
+              "X",
+              "x2",
+              "5"
+            ]
+          ],
+          "actual_rows": [
+            [
+              "order_id",
+              "customer",
+              "amount_cent"
+            ],
+            [
+              "Z",
+              "z1",
+              "3"
+            ],
+            [
+              "Y",
+              "y2",
+              "4"
+            ],
+            [
+              "X",
+              "x2",
+              "5"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "new_condition": {
+    "input": "order_id,customer,amount_cent\nA,a,1\nB,old,2\nC,c,3\nB,new,4\n",
+    "predicted_orders": {
+      "fault": [
+        "A",
+        "B",
+        "C"
+      ],
+      "fixed": [
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    "predicted_last_b": {
+      "customer": "new",
+      "amount_cent": "4"
+    },
+    "results": {
+      "fault": {
+        "actual_output": "order_id,customer,amount_cent\nA,a,1\nB,new,4\nC,c,3\n",
+        "actual_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          {
+            "order_id": "A",
+            "customer": "a",
+            "amount_cent": "1"
+          },
+          {
+            "order_id": "B",
+            "customer": "new",
+            "amount_cent": "4"
+          },
+          {
+            "order_id": "C",
+            "customer": "c",
+            "amount_cent": "3"
+          }
+        ],
+        "matches_prediction": true
+      },
+      "fixed": {
+        "actual_output": "order_id,customer,amount_cent\nA,a,1\nC,c,3\nB,new,4\n",
+        "actual_order": [
+          "A",
+          "C",
+          "B"
+        ],
+        "rows": [
+          {
+            "order_id": "A",
+            "customer": "a",
+            "amount_cent": "1"
+          },
+          {
+            "order_id": "C",
+            "customer": "c",
+            "amount_cent": "3"
+          },
+          {
+            "order_id": "B",
+            "customer": "new",
+            "amount_cent": "4"
+          }
+        ],
+        "matches_prediction": true
+      }
+    }
+  },
+  "all_checks_matched": true,
+  "duration_seconds": 9.567
+}

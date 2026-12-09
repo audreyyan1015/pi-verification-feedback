@@ -1,0 +1,13 @@
+{
+  "submission": 2,
+  "verification": {
+    "caseId": "leading_zero",
+    "status": "passed",
+    "passed": true,
+    "input": "order_id,customer,amount_cent\n00073,A,12\n",
+    "expectedOutput": "order_id,customer,amount_cent\n00073,A,12\n",
+    "actualOutput": "order_id,customer,amount_cent\n00073,A,12\n",
+    "error": null
+  },
+  "decision": "verified"
+}

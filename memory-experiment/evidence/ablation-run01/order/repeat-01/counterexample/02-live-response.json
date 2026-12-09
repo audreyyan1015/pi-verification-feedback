@@ -1,0 +1,40 @@
+{
+  "origin": "live",
+  "response": {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "toolCall",
+        "id": "call_MUSg9MIkWOnhjwodw1LFevfY",
+        "name": "submit_code",
+        "arguments": {
+          "code": "import csv\nimport io\n\ndef clean_csv(text: str) -> str:\n    input_io = io.StringIO(text)\n    reader = csv.DictReader(input_io)\n\n    needed_cols = ['order_id', 'customer', 'amount_cent']\n\n    if reader.fieldnames is None:\n        output_io = io.StringIO()\n        writer = csv.DictWriter(output_io, fieldnames=needed_cols)\n        writer.writeheader()\n        return output_io.getvalue()\n\n    order_map = {}\n    order_pos = []\n\n    # We need to keep the order of last appearance, so we will track all rows and update order_pos accordingly\n    rows = list(reader)\n    for i, row in enumerate(rows):\n        order_id = row.get('order_id', '')\n        if order_id == '':\n            continue\n        filtered_row = {col: row.get(col, '') for col in needed_cols}\n\n        amount = filtered_row['amount_cent']\n        if amount.strip() == '':\n            filtered_row['amount_cent'] = 'NA'\n        else:\n            filtered_row['amount_cent'] = amount\n\n        # If order_id already in order_pos, remove it to update its position to last\n        if order_id in order_pos:\n            order_pos.remove(order_id)\n        order_pos.append(order_id)\n\n        order_map[order_id] = filtered_row\n\n    output_io = io.StringIO()\n    writer = csv.DictWriter(output_io, fieldnames=needed_cols, lineterminator='\\n')\n    writer.writeheader()\n\n    for oid in order_pos:\n        writer.writerow(order_map[oid])\n\n    return output_io.getvalue()\n"
+        }
+      }
+    ],
+    "api": "openai-completions",
+    "provider": "experiment-provider",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "usage": {
+      "input": 170,
+      "output": 393,
+      "cacheRead": 33024,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 33587,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    },
+    "stopReason": "toolUse",
+    "timestamp": 1796014531942,
+    "responseId": "chatcmpl-EpniMbXSL2eE99NFURUcooubLQTMc",
+    "rawStopReason": "tool_calls",
+    "durationMs": 12083
+  }
+}

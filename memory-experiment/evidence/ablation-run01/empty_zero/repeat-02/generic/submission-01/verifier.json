@@ -1,0 +1,13 @@
+{
+  "submission": 1,
+  "verification": {
+    "caseId": "zero_amount",
+    "status": "failed",
+    "passed": false,
+    "input": "order_id,customer,amount_cent\nA,a,0\n",
+    "expectedOutput": "order_id,customer,amount_cent\nA,a,0\n",
+    "actualOutput": "order_id,customer,amount_cent\nA,a,NA\n",
+    "error": null
+  },
+  "decision": "continue"
+}

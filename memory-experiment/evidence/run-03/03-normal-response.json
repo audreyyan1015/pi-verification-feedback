@@ -1,0 +1,37 @@
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "toolCall",
+      "id": "call_f9PEGp1dYAfImDPeNBEvNfXa",
+      "name": "submit_code",
+      "arguments": {
+        "code": "import csv\nimport io\n\ndef clean_csv(text: str) -> str:\n    # 读取输入CSV文本\n    input_io = io.StringIO(text)\n    reader = csv.DictReader(input_io)\n\n    # 只保留 order_id, customer, amount_cent 三列\n    # 以 order_id 为键，保留最后出现的记录，且记录出现顺序\n    order_map = {}\n    order_keys = []\n\n    for row in reader:\n        order_id = row.get('order_id', '')\n        if order_id == '':\n            continue\n        # 只保留需要的字段\n        customer = row.get('customer', '')\n        amount_cent = row.get('amount_cent', '')\n\n        # 处理 amount_cent 字段\n        # 空字符串或只有空格的金额写成 NA，数值 0 保留为 0\n        if amount_cent.strip() == '':\n            amount_cent = 'NA'\n        else:\n            # 保留原始文本，不转换格式\n            amount_cent = amount_cent\n\n        # 如果 order_id 已存在，更新内容并调整顺序\n        if order_id in order_map:\n            # 删除旧顺序，后面重新添加\n            order_keys.remove(order_id)\n        order_map[order_id] = (customer, amount_cent)\n        order_keys.append(order_id)\n\n    # 输出CSV文本\n    output_io = io.StringIO()\n    writer = csv.writer(output_io, lineterminator='\\n')\n    # 写表头\n    writer.writerow(['order_id', 'customer', 'amount_cent'])\n\n    for order_id in order_keys:\n        customer, amount_cent = order_map[order_id]\n        writer.writerow([order_id, customer, amount_cent])\n\n    return output_io.getvalue()\n"
+      }
+    }
+  ],
+  "api": "openai-completions",
+  "provider": "experiment-provider",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "usage": {
+    "input": 114,
+    "output": 423,
+    "cacheRead": 32512,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 33049,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "toolUse",
+  "timestamp": 1796011923404,
+  "responseId": "chatcmpl-Epn2F4zXsC6KPyzqa5lMpEgFr9hsq",
+  "rawStopReason": "tool_calls",
+  "durationMs": 10104
+}

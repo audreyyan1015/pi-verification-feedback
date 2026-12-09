@@ -1,0 +1,23 @@
+[
+  {
+    "number": 1,
+    "origin": "recorded_reply_replay",
+    "status": "toolUse",
+    "requestSha256": "2b6d84f3a7d6a177a6bccdfd74e4b30350f3cbdce7228c0de41722b209bf27ba",
+    "responseSha256": "5cce9858f961bb3d0801ac1af43a0a7e347306d57bdd0417204a9c33273e1edb"
+  },
+  {
+    "number": 2,
+    "origin": "live",
+    "status": "toolUse",
+    "requestSha256": "f76f2a4dfab8e6b084279240eb7d67537bb21251593c0c9932be76083dd9a778",
+    "usage": {
+      "input": 84,
+      "cacheRead": 33024,
+      "cacheWrite": 0,
+      "output": 355,
+      "totalTokens": 33463
+    },
+    "responseSha256": "ec85efc65c7a09e8d25e3278e60570dc238d5e0365fb4d4717e563cdb73106a9"
+  }
+]

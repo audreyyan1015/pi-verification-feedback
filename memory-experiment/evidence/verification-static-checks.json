@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      "node",
+      "../pi/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--project",
+      "tsconfig.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "../pi/node_modules/@biomejs/biome/bin/biome",
+      "check",
+      "verification-gate.ts",
+      "verification-gate.test.ts",
+      "verification-flow.test.ts",
+      "vitest.config.ts",
+      "tsconfig.json"
+    ],
+    "exit_code": 0,
+    "stdout": "Checked 5 files in 11ms. No fixes applied.\n",
+    "stderr": ""
+  }
+]

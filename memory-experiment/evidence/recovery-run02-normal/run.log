@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 memory-experiment
+
+ ✓ recovery.test.ts > continues the recorded run-02 failure using one counterexample and scores the submitted repair 13609ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:16:36
+   Duration  15.67s (transform 1.48s, setup 0ms, import 1.77s, tests 13.61s, environment 0ms)
+
+JSON report written to memory-experiment/evidence/recovery-run02-normal/vitest.json

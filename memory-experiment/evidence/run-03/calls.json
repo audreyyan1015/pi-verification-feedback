@@ -1,0 +1,27 @@
+[
+  {
+    "phase": "summary",
+    "number": 1,
+    "status": "stop"
+  },
+  {
+    "phase": "summary",
+    "number": 2,
+    "status": "stop"
+  },
+  {
+    "phase": "normal",
+    "number": 3,
+    "status": "toolUse"
+  },
+  {
+    "phase": "compacted",
+    "number": 4,
+    "status": "toolUse"
+  },
+  {
+    "phase": "repaired",
+    "number": 5,
+    "status": "toolUse"
+  }
+]
